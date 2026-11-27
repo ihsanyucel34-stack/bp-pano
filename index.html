@@ -1,0 +1,2722 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Budapeşte Gezi Panosu · v5.8 (28–30 Kasım 2026)</title>
+
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            midnight: {
+              950: '#0B1221',
+              900: '#121D33',
+              800: '#1B2A47',
+            },
+            gold: {
+              300: '#F5D68B',
+              400: '#E5B454',
+              500: '#C8922D',
+              600: '#A6741D',
+            },
+            cream: {
+              50: '#FDFBF7',
+              100: '#F8F3E8',
+              200: '#EFE6D5',
+              300: '#E2D4BC',
+            },
+            mulled: {
+              600: '#8E1B3A',
+              700: '#72142D',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Leaflet CSS (unpkg) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    body {
+      background-color: #F8F3E8;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Yatay kaydırma çubuklarını gizle */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Sekme geçişi */
+    .tab-panel {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Numaralı Leaflet harita pini */
+    .bp-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      font-weight: 800;
+      font-size: 12px;
+      color: #FFFFFF;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.38);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .bp-pin.bp-pin-active {
+      transform: scale(1.26);
+      box-shadow: 0 0 0 4px rgba(200, 146, 45, 0.55), 0 6px 16px rgba(15, 23, 42, 0.5);
+    }
+
+    .bp-leaflet-icon { display: flex; align-items: center; justify-content: center; }
+    @media (max-width: 640px) {
+      .bp-pin { width: 26px; height: 26px; font-size: 11px; border-width: 2px; }
+    }
+
+    /* Leaflet popup okunaklılık ve kış krem teması */
+    .leaflet-popup-content-wrapper {
+      background: #FDFBF7 !important;
+      color: #1E293B !important;
+      border: 1.5px solid #D9C398;
+      border-radius: 16px !important;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25) !important;
+    }
+    .leaflet-popup-tip {
+      background: #FDFBF7 !important;
+    }
+    .leaflet-popup-content {
+      margin: 12px 14px !important;
+    }
+    .leaflet-popup-close-button {
+      color: #475569 !important;
+      font-size: 20px !important;
+      padding: 6px 8px 0 0 !important;
+    }
+
+    /* Slider stili */
+    input[type="range"] {
+      accent-color: #A6741D;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-10 antialiased selection:bg-gold-300/40 selection:text-midnight-950">
+
+  <!-- ======================================================================= -->
+  <!-- ÜST BAŞLIK (DERİN GECE LACİVERTİ + ANTİK ALTIN) -->
+  <!-- ======================================================================= -->
+  <header class="bg-gradient-to-br from-midnight-950 via-midnight-900 to-midnight-800 text-cream-50 border-b-4 border-gold-500 shadow-lg">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 py-3 sm:py-4">
+      <!-- Üst Satır: Başlık ve Hızlı Eve Dön Butonu -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3.5">
+        <div class="space-y-1.5">
+          <div class="hidden sm:flex flex-wrap items-center gap-1.5">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gold-500/20 text-gold-300 border border-gold-400/40">
+              ✨ Christmas Market &amp; Ambiyans · v5.8
+            </span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/35">
+              🌿 Alkolsüz · Domuz Etsiz
+            </span>
+          </div>
+
+          <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
+            Budapeşte Gezi Programı
+            <span class="text-gold-400 font-sans text-base sm:text-lg font-bold block sm:inline sm:ml-2">28–30 Kasım 2026</span>
+          </h1>
+
+          <p class="hidden sm:flex text-xs sm:text-sm text-slate-300 flex-wrap items-center gap-x-2 gap-y-1">
+            <span>🏠 <strong class="text-cream-100">Airbnb:</strong> Király u. 75 (VII. Bölge)</span>
+            <span class="text-slate-500">•</span>
+            <span>M1 Vörösmarty u. 4 dk · Oktogon 5 dk</span>
+          </p>
+        </div>
+
+        <!-- Sağ Aksiyonlar: Eve Dön (Airbnb) + Uçuş Özeti Aç/Kapa -->
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="https://www.google.com/maps/dir/?api=1&destination=47.5043,19.0677&travelmode=walking"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 active:scale-[0.99] text-midnight-950 font-extrabold text-xs sm:text-sm shadow-md transition flex-1 sm:flex-none"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h12a1 1 0 001-1V9.5" />
+            </svg>
+            <span>Eve Dön (Airbnb)</span>
+          </a>
+
+          <button
+            id="flight-drawer-btn"
+            type="button"
+            onclick="toggleFlightDrawer()"
+            aria-expanded="false"
+            class="min-h-[44px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-cream-50 border border-white/20 font-semibold text-xs sm:text-sm transition flex-1 sm:flex-none cursor-pointer"
+          >
+            <span>✈️ Uçuş<span class="hidden sm:inline"> &amp; Gün Batımı</span></span>
+            <svg id="flight-drawer-chevron" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kompakt Gün Batımı & PNR Şeridi (Her Zaman Görünür) -->
+      <div class="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-gold-300 font-semibold">
+          <span>🌅 Gün Batımı: Cmt 15:56 · Paz 15:55</span>
+          <span class="text-slate-300 font-normal">(Tam karanlık ≈ 16:30)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="header-weather-pill"
+            type="button"
+            onclick="focusWeatherCard()"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-cream-50 font-bold text-[11px] transition cursor-pointer"
+            title="Budapeşte canlı hava durumunu gör"
+          >
+            <span id="header-weather-icon">🌡️</span>
+            <span id="header-weather-text">BUD --°C</span>
+          </button>
+          <span class="text-[11px] text-slate-400">Wizz Air · CET (TR–2)</span>
+        </div>
+      </div>
+
+      <!-- Açılır Uçuş Detay Çekmecesi -->
+      <div id="flight-drawer" class="hidden mt-3 pt-3 border-t border-white/15">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <div class="rounded-xl bg-white/10 border border-white/15 p-3">
+            <div class="text-[11px] uppercase tracking-wider text-gold-300 font-bold mb-1">🛫 Gidiş · W62430</div>
+            <div class="font-bold text-white text-sm">Cmt 28 Kas · 09:55 IST → 10:00 BUD</div>
+            <div class="text-slate-300 mt-1">Süre: 2s 05dk · Online check-in: <strong>Cuma 27 Kas 09:55</strong></div>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/15 p-3">
+            <div class="text-[11px] uppercase tracking-wider text-gold-300 font-bold mb-1">🛬 Dönüş · W62429 (Terminal 2B)</div>
+            <div class="font-bold text-white text-sm">Pzt 30 Kas · 05:00 BUD → 09:15 IST</div>
+            <div class="text-slate-300 mt-1">Süre: 2s 15dk · Online check-in: <strong>Pazar 29 Kas 05:00</strong></div>
+          </div>
+          <div class="rounded-xl bg-mulled-700/70 border border-gold-400/35 p-3">
+            <div class="text-[11px] uppercase tracking-wider text-gold-300 font-bold mb-1">🛂 Kritik Wizz Kuralı</div>
+            <div class="text-cream-100 leading-relaxed">
+              AB dışı pasaportlarda online check-in sonrası <strong>Terminal 2B kontuarında ücretsiz belge kontrolü</strong> şart. Ücretsiz çanta: 40×30×20 cm (10 kg).
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- YAPIŞKAN ANA SEKME ÇUBUĞU (GOOGLE SITES IFRAME + MOBİL DOSTU) -->
+  <!-- ======================================================================= -->
+  <nav aria-label="Ana sekmeler" class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-300 shadow-sm">
+    <div class="max-w-7xl mx-auto px-2 sm:px-6 py-2">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button data-tab="rota" class="main-tab-btn min-h-[44px] shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer">
+          <span>🗺️</span><span>Rota &amp; Harita</span>
+        </button>
+        <button data-tab="donus" class="main-tab-btn min-h-[44px] shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer">
+          <span>🌙</span><span>Dönüş A/B/C</span>
+        </button>
+        <button data-tab="hazirlik" class="main-tab-btn min-h-[44px] shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer">
+          <span>🎒</span><span>Hazırlık &amp; Çanta</span>
+          <span id="tab-check-badge" class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-gold-500/20 text-gold-600">0%</span>
+        </button>
+        <button data-tab="butce" class="main-tab-btn min-h-[44px] shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer">
+          <span>💳</span><span>Ulaşım &amp; Bütçe</span>
+        </button>
+        <button data-tab="rehber" class="main-tab-btn min-h-[44px] shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer">
+          <span>🧭</span><span>Rehber &amp; Uyarılar</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======================================================================= -->
+  <!-- ANA İÇERİK -->
+  <!-- ======================================================================= -->
+  <main class="max-w-7xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6">
+
+    <!-- ===================================================================== -->
+    <!-- SEKME 1: ROTA & HARİTA -->
+    <!-- ===================================================================== -->
+    <section id="tab-rota" class="tab-panel space-y-4">
+      <!-- Şimdi / Sıradaki Durak (Budapeşte saatine göre otomatik) -->
+      <div id="now-card" class="bg-midnight-900 text-cream-50 rounded-2xl p-3.5 sm:p-4 border-2 border-gold-500/60 shadow-md"></div>
+
+      <!-- Budapeşte Canlı Hava Durumu (Varsayılan Kapalı · Dokununca Açılır) -->
+      <div id="weather-card" class="bg-white border border-cream-300 rounded-2xl shadow-sm overflow-hidden">
+        <button
+          id="weather-toggle-btn"
+          type="button"
+          onclick="toggleSection('weather')"
+          aria-expanded="false"
+          class="w-full min-h-[48px] px-3.5 sm:px-4 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-cream-50 transition cursor-pointer"
+        >
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="weather-current-icon" class="text-xl leading-none shrink-0">🌤️</span>
+            <span class="text-xs sm:text-sm font-extrabold text-midnight-950 shrink-0">Hava Durumu</span>
+            <span id="weather-current-temp" class="text-xs sm:text-sm font-extrabold text-gold-600 truncate">Yükleniyor…</span>
+            <span id="weather-rain-badge" class="hidden shrink-0 px-1.5 py-0.5 rounded-md bg-sky-100 border border-sky-200 text-sky-800 text-[10px] font-extrabold"></span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0 text-slate-500">
+            <span id="weather-toggle-label" class="text-[11px] font-bold">Detay</span>
+            <svg id="weather-chevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+        </button>
+
+        <div id="weather-body" class="hidden px-3.5 sm:px-4 pb-3.5 sm:pb-4 pt-2 border-t border-cream-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="weather-current-sub" class="text-[11px] sm:text-xs text-slate-600 font-medium">Canlı tahmin alınıyor (Open-Meteo)</div>
+            <div class="flex items-center gap-2">
+              <span id="weather-updated-at" class="text-[10px] font-semibold text-slate-500"></span>
+              <button
+                id="weather-refresh-btn"
+                type="button"
+                onclick="fetchBudapestWeather(true)"
+                class="min-h-[34px] px-2.5 py-1 rounded-lg bg-cream-100 hover:bg-cream-200 border border-cream-300 text-midnight-900 font-bold text-[11px] transition cursor-pointer"
+              >
+                ↻ Yenile
+              </button>
+            </div>
+          </div>
+
+          <div id="weather-days-grid" class="grid grid-cols-3 gap-2">
+            <div class="p-2.5 rounded-xl bg-cream-50 border border-cream-300 text-center text-xs text-slate-500 animate-pulse">Cmt 28 Kas</div>
+            <div class="p-2.5 rounded-xl bg-cream-50 border border-cream-300 text-center text-xs text-slate-500 animate-pulse">Paz 29 Kas</div>
+            <div class="p-2.5 rounded-xl bg-cream-50 border border-cream-300 text-center text-xs text-slate-500 animate-pulse">Pzt 30 Kas</div>
+          </div>
+
+          <div id="weather-tip" class="hidden text-xs rounded-xl px-3 py-2 font-medium leading-relaxed"></div>
+        </div>
+      </div>
+
+      <!-- Gün Seçici & Katlanabilir Mantık / Filtre Paneli -->
+      <div class="bg-white border border-cream-300 rounded-2xl p-3 sm:p-4 shadow-sm space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-2">
+            <button data-day="day1" class="day-btn min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+              1. Gün · Cmt 28 Kas
+            </button>
+            <button data-day="day2" class="day-btn min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+              2. Gün · Paz 29 Kas
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <span id="stop-counter" class="px-2.5 py-1.5 rounded-lg bg-cream-100 border border-cream-300 text-midnight-900 font-bold text-xs">15 Durak</span>
+            <button id="fit-map-btn" type="button" class="min-h-[36px] px-2.5 py-1.5 rounded-lg bg-midnight-900 hover:bg-midnight-800 text-gold-300 text-xs font-bold transition cursor-pointer">
+              Tüm Rota
+            </button>
+          </div>
+        </div>
+
+        <!-- Günün Mantığı & Filtre Aç/Kapa Düğmeleri (Varsayılan Kapalı) -->
+        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+          <button
+            id="logic-toggle-btn"
+            type="button"
+            onclick="toggleSection('logic')"
+            aria-expanded="false"
+            class="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-cream-100 hover:bg-cream-200 border border-cream-300 text-xs font-bold text-midnight-900 transition cursor-pointer"
+          >
+            <span>💡 Günün Mantığı</span>
+            <svg id="logic-chevron" class="w-3.5 h-3.5 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <button
+            id="filters-toggle-btn"
+            type="button"
+            onclick="toggleSection('filters')"
+            aria-expanded="false"
+            class="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-cream-100 hover:bg-cream-200 border border-cream-300 text-xs font-bold text-midnight-900 transition cursor-pointer"
+          >
+            <span>🎛️ Filtreler</span>
+            <span id="active-filter-badge" class="hidden px-1.5 py-0.5 rounded-md bg-gold-500 text-midnight-950 text-[10px] font-extrabold"></span>
+            <svg id="filters-chevron" class="w-3.5 h-3.5 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Günün Mantığı (Açılır) -->
+        <div id="logic-body" class="hidden">
+          <div id="day-logic-banner" class="text-xs sm:text-sm text-slate-800 bg-cream-100 border-l-4 border-gold-500 rounded-r-xl px-3.5 py-2.5 leading-relaxed"></div>
+        </div>
+
+        <!-- Kategori Filtre Çipleri (Açılır) -->
+        <div id="filters-body" class="hidden">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button data-cat="all" class="cat-chip min-h-[36px] shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer">Tümü</button>
+            <button data-cat="key" class="cat-chip min-h-[36px] shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer">★★ Kilit Anlar</button>
+            <button data-cat="food" class="cat-chip min-h-[36px] shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer">🍽️ Yemek &amp; Tatlı</button>
+            <button data-cat="market" class="cat-chip min-h-[36px] shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer">🎄 Pazar &amp; Gezi</button>
+            <button data-cat="transport" class="cat-chip min-h-[36px] shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer">🚇 Ulaşım</button>
+            <button data-cat="reserved" class="cat-chip min-h-[36px] shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer">📌 Rezervasyonlu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Harita + Zaman Çizelgesi Izgarası -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+        <!-- Harita Kartı (Mobilde üstte, Masaüstünde sağda yapışkan) -->
+        <div class="order-1 lg:order-2 lg:col-span-7 lg:sticky lg:top-20">
+          <div class="bg-white border border-cream-300 rounded-2xl overflow-hidden shadow-md">
+            <div class="px-3.5 py-2.5 bg-midnight-900 text-cream-50 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-xs sm:text-sm font-bold min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-gold-400 shrink-0"></span>
+                <span id="map-header-title" class="truncate">1. Gün · Cmt 28 Kas</span>
+              </div>
+              <button
+                id="map-toggle-btn"
+                type="button"
+                onclick="toggleMapCard()"
+                aria-expanded="true"
+                class="min-h-[34px] shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-gold-300 transition cursor-pointer"
+              >
+                <span id="map-toggle-label">Haritayı Küçült</span>
+                <svg id="map-chevron" class="w-3.5 h-3.5 rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+            </div>
+
+            <div id="map-body">
+            <!-- Harita Alanı + Doğrudan Harita Üzerinde Altlık Değiştirici -->
+            <div class="relative w-full h-[310px] sm:h-[430px] lg:h-[600px]">
+              <div id="budapest-map" class="w-full h-full z-10"></div>
+
+              <!-- Esri Harita / OpenStreetMap Geçiş Anahtarı (Harita Üzerinde) -->
+              <div class="absolute top-2.5 right-2.5 z-[500] inline-flex rounded-xl bg-white/95 backdrop-blur-sm p-1 shadow-lg border border-slate-300">
+                <button
+                  id="tile-esri-btn"
+                  type="button"
+                  onclick="switchMapLayer('esri')"
+                  class="min-h-[36px] px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition cursor-pointer"
+                >
+                  Esri Harita
+                </button>
+                <button
+                  id="tile-osm-btn"
+                  type="button"
+                  onclick="switchMapLayer('osm')"
+                  class="min-h-[36px] px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition cursor-pointer"
+                >
+                  OpenStreetMap
+                </button>
+              </div>
+
+              <!-- Harita yüklenemezse yedek bilgi -->
+              <div id="map-fallback" class="hidden absolute inset-0 z-[600] bg-cream-50/95 flex flex-col items-center justify-center p-6 text-center">
+                <div class="text-4xl mb-2">🗺️</div>
+                <h3 class="font-serif text-lg font-bold text-midnight-900">Harita Katmanı Yüklenemedi</h3>
+                <p class="text-xs sm:text-sm text-slate-600 max-w-sm mt-1">
+                  Bağlantı zayıf olabilir. Aşağıdaki her durakta bulunan <strong>Haritada Yol Tarifi Al</strong> butonları doğrudan telefonunuzdaki çevrimdışı Google Maps'i açar.
+                </p>
+                <button type="button" onclick="initMap()" class="mt-4 min-h-[44px] px-4 py-2 rounded-xl bg-midnight-900 text-gold-300 font-bold text-xs cursor-pointer">
+                  Haritayı Tekrar Dene
+                </button>
+              </div>
+            </div>
+
+            <!-- Renk Lejantı -->
+            <div class="px-3.5 py-2.5 bg-cream-100 border-t border-cream-300 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-semibold text-slate-700">
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-600 inline-block"></span> Kilit An</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-700 inline-block"></span> Yemek &amp; Tatlı</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-700 inline-block"></span> Gezi / Pazar</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-700 inline-block"></span> Ulaşım / Airbnb</span>
+            </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zaman Çizelgesi Kartları -->
+        <div class="order-2 lg:order-1 lg:col-span-5 space-y-3" id="timeline-container"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEKME 2: DÖNÜŞ A/B/C (PAZARTESİ 30 KASIM · 02:00–05:00) -->
+    <!-- ===================================================================== -->
+    <section id="tab-donus" class="tab-panel hidden space-y-4">
+      <!-- Özet Üst Kart -->
+      <div class="bg-midnight-900 text-cream-50 rounded-2xl p-5 border-2 border-gold-500/60 shadow-md">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-gold-400">Pazartesi 30 Kasım 2026 · W62429 (05:00)</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">Dönüş Gecesi: A / B / C Planı</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-2xl leading-relaxed">
+              100E en kötü ihtimalle 03:10'da kalkarsa 03:50'de Terminal 2B'desiniz; taksiye geçseniz bile ~03:40 varırsınız. Her iki durumda da 05:00 uçuşu için yeterli pay var.
+            </p>
+          </div>
+          <div class="shrink-0 bg-mulled-700 border border-gold-400/50 rounded-xl px-4 py-3 text-center">
+            <div class="text-[11px] text-gold-300 font-bold uppercase">Kritik Eşik</div>
+            <div class="font-serif text-3xl font-extrabold text-white leading-none my-1">03:10</div>
+            <div class="text-[11px] text-cream-100">100E yoksa → Plan C Taksi</div>
+          </div>
+        </div>
+
+        <!-- Hızlı Yol Tarifi Butonları (Deák 100E & Terminal 2B) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-4 pt-4 border-t border-white/15">
+          <a
+            href="https://www.google.com/maps/dir/?api=1&destination=47.4971,19.0556&travelmode=walking"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[44px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-midnight-950 font-extrabold text-xs transition"
+          >
+            <span>🧭</span><span>Deák 100E Durağı · Haritada Yol Tarifi Al</span>
+          </a>
+          <a
+            href="https://www.google.com/maps/dir/?api=1&destination=47.4385,19.2523&travelmode=transit"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[44px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-xs transition"
+          >
+            <span>✈️</span><span>Terminal 2B · Haritada Yol Tarifi Al</span>
+          </a>
+          <a
+            href="tel:+3612222222"
+            class="min-h-[44px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition"
+          >
+            <span>📞</span><span>Főtaxi Ara: +36 1 222 2222</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Adım 1 & 2: Hazırlık ve Uyanma (Katlanabilir) -->
+      <div class="bg-white border border-cream-300 rounded-2xl shadow-sm overflow-hidden">
+        <button
+          id="donus-prep-toggle-btn"
+          type="button"
+          onclick="toggleSection('donus-prep')"
+          aria-expanded="false"
+          class="w-full min-h-[48px] px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-cream-50 transition cursor-pointer"
+        >
+          <div class="flex items-center gap-2">
+            <span class="text-base">📋</span>
+            <span class="font-bold text-xs sm:text-sm text-midnight-950">Akşamdan Hazırlık (21:00) &amp; 02:00 Çıkış Notları</span>
+          </div>
+          <svg id="donus-prep-chevron" class="w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div id="donus-prep-body" class="hidden p-4 pt-3 border-t border-cream-200 grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="bg-cream-50 border border-cream-300 rounded-xl p-3.5">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded-md bg-midnight-900 text-gold-300 font-bold text-[11px]">Paz 21:00</span>
+              <h3 class="font-bold text-sm text-midnight-950">Akşamdan Hazırlık</h3>
+            </div>
+            <ul class="text-xs text-slate-700 space-y-1.5 list-disc list-inside leading-relaxed">
+              <li><strong>BudapestGO</strong>'da 100E'nin Deák Ferenc tér'den <strong>02:30–03:10</strong> kalkışlarını not edin (gece 30–40 dk'da bir).</li>
+              <li>Ev sahibinin gece çıkış / anahtar bırakma talimatını tekrar okuyun.</li>
+              <li>Bolt'un çalıştığını ve kartın tanımlı olduğunu kontrol edip dinlenin.</li>
+            </ul>
+          </div>
+
+          <div class="bg-cream-50 border border-cream-300 rounded-xl p-3.5">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded-md bg-midnight-900 text-gold-300 font-bold text-[11px]">Pzt 02:00</span>
+              <h3 class="font-bold text-sm text-midnight-950">Uyanma &amp; Evden Çıkış (02:15)</h3>
+            </div>
+            <ul class="text-xs text-slate-700 space-y-1.5 list-disc list-inside leading-relaxed">
+              <li>Valizler akşamdan hazır; pasaport, biniş kartı ekran görüntüleri ve powerbank kontrol.</li>
+              <li>Anahtarı ev sahibinin talimatına göre bırakıp 02:15'te çıkın.</li>
+              <li>Hava ve yorgunluğa göre aşağıdan <strong>Plan A</strong> veya <strong>Plan B</strong>'yi seçin.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Karar 1: Deák'a Ulaşım (Plan A vs Plan B) -->
+      <div class="bg-white border border-cream-300 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="mb-3.5">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-gold-600">Karar 1 · 02:15–02:35</span>
+          <h3 class="font-serif text-xl font-bold text-midnight-950">Airbnb → Deák Ferenc tér (100E Durağı)</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <button id="return-plan-a" type="button" onclick="selectReturnLeg1('A')" class="text-left p-4 rounded-2xl border-2 transition cursor-pointer">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold text-xs">PLAN A · Varsayılan</span>
+              <span class="text-sm font-extrabold text-emerald-700">Ücretsiz · ~20 dk</span>
+            </div>
+            <h4 class="font-bold text-midnight-950 text-base mb-1">🚶 Andrássy út Yürüyüşü</h4>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Vörösmarty utca'dan <strong>Andrássy út</strong>'a çıkıp geniş ve aydınlık bulvar boyunca Deák'a yürüyün.
+            </p>
+            <div class="mt-2.5 p-2.5 rounded-xl bg-cream-100 border border-cream-300 text-xs text-slate-700">
+              💡 Király utca daha kısa (~15 dk) ama Gozsdu civarı gece kalabalık olabilir. Tehlikeli değil; Andrássy sadece daha sakin ve aydınlık. Hangisini seçerseniz ana caddede kalın.
+            </div>
+          </button>
+
+          <button id="return-plan-b" type="button" onclick="selectReturnLeg1('B')" class="text-left p-4 rounded-2xl border-2 transition cursor-pointer">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-extrabold text-xs">PLAN B · Hava Kötüyse</span>
+              <span class="text-sm font-extrabold text-amber-800">~2.000–2.500 HUF · 5 dk</span>
+            </div>
+            <h4 class="font-bold text-midnight-950 text-base mb-1">🚕 Bolt ile Deák Ferenc tér</h4>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Yağmur, dondurucu soğuk varsa veya gece yürümek içinize sinmezse evin önünden Bolt çağırın; 5 dakikada 100E durağındasınız.
+            </p>
+            <div class="mt-2.5 p-2.5 rounded-xl bg-cream-100 border border-cream-300 text-xs text-slate-700">
+              💡 Budapeşte'de Bolt şoförleri kısa mesafe için sorun çıkarmaz (açılış ücreti yüksek ve rotayı önceden görürler); gece sadece araç eşleşmesi 5–8 dk sürebilir. Deák'ta aydınlık ana cadde tarafında bekleyin.
+            </div>
+          </button>
+        </div>
+
+        <div id="return-leg1-summary" class="mt-3.5 p-3.5 rounded-xl text-xs sm:text-sm font-medium"></div>
+      </div>
+
+      <!-- Karar 2: 100E vs Plan C (03:10 Taksi Kuralı) -->
+      <div class="bg-white border border-cream-300 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-mulled-600">Karar 2 · 02:35–03:10</span>
+            <h3 class="font-serif text-xl font-bold text-midnight-950">Deák Ferenc tér → Terminal 2B</h3>
+          </div>
+          <div class="inline-flex rounded-xl bg-cream-200 p-1 border border-cream-300 self-start">
+            <button id="sim-100e-btn" type="button" onclick="selectReturnLeg2('100E')" class="min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer">100E Geldi</button>
+            <button id="sim-taxi-btn" type="button" onclick="selectReturnLeg2('C')" class="min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer">03:10 Oldu (Plan C)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div id="card-100e" class="p-4 rounded-2xl border-2 transition">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-extrabold text-xs">★ 100E OTOBÜSÜ</span>
+              <span class="text-xs font-extrabold text-midnight-900">2.500 HUF/kişi · ~40 dk</span>
+            </div>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 leading-relaxed">
+              <li>• <strong>Biniş:</strong> Deák Ferenc tér, ön kapıdan (gece 30–40 dk'da bir).</li>
+              <li>• <strong>Ödeme:</strong> Kapıdaki <strong>Pay&amp;GO</strong> cihazına kart okutun; tek kartla ikinizin biletini alabilirsiniz (5'e kadar). Kontrolde aynı kart okutulduğu için birlikte oturun; gece telefon yerine <strong>fiziksel kart</strong> kullanın.</li>
+              <li>• <strong>Varış:</strong> 03:15–03:50 arası Terminal 2B.</li>
+            </ul>
+          </div>
+
+          <div id="card-plan-c" class="p-4 rounded-2xl border-2 transition">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-900 font-extrabold text-xs">🚨 PLAN C · 03:10 KURALI</span>
+              <span class="text-xs font-extrabold text-rose-800">~13.000–15.500 HUF · ~25 dk</span>
+            </div>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 leading-relaxed">
+              <li>• <strong>Kural:</strong> 03:10'a kadar 100E gelmediyse <strong>beklemeyin!</strong></li>
+              <li>• <strong>Bolt:</strong> Deák'tan doğrudan Havalimanı (~13.000–15.500 HUF).</li>
+              <li>• <strong>Yedek:</strong> Bolt araç bulamazsa Főtaxi: <a href="tel:+3612222222" class="font-extrabold text-mulled-600 underline">+36 1 222 2222</a>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Terminal 2B Adımları + Gece Güvenliği (Katlanabilir) -->
+      <div class="bg-white border border-cream-300 rounded-2xl shadow-sm overflow-hidden">
+        <button
+          id="donus-term-toggle-btn"
+          type="button"
+          onclick="toggleSection('donus-term')"
+          aria-expanded="false"
+          class="w-full min-h-[48px] px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-cream-50 transition cursor-pointer"
+        >
+          <div class="flex items-center gap-2">
+            <span class="text-base">🛫</span>
+            <span class="font-bold text-xs sm:text-sm text-midnight-950">Terminal 2B Adımları (03:15–05:00) &amp; 🛡️ Gece Güvenliği</span>
+          </div>
+          <svg id="donus-term-chevron" class="w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div id="donus-term-body" class="hidden p-4 pt-3 border-t border-cream-200 grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-300">
+                <div class="font-extrabold text-amber-900">1. BELGE KONTROLÜ</div>
+                <p class="text-slate-700 mt-1">Önce Wizz kontuarında AB dışı pasaport damgası (ücretsiz). Kalkıştan ~40 dk önce kapanır.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-cream-100 border border-cream-300">
+                <div class="font-extrabold text-midnight-900">2. PASAPORT ÇIKIŞI</div>
+                <p class="text-slate-700 mt-1">Schengen çıkış damgası.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-cream-100 border border-cream-300">
+                <div class="font-extrabold text-midnight-900">3. GÜVENLİK</div>
+                <p class="text-slate-700 mt-1">Sıvılar ≤100 ml, powerbank el bagajında.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-300">
+                <div class="font-extrabold text-emerald-900">4. KALKIŞ · 05:00</div>
+                <p class="text-emerald-800 mt-1">W62429 → 09:15 İstanbul (yerel saat).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-midnight-900 text-cream-50 border border-gold-500/40 rounded-xl p-4">
+            <h3 class="font-serif text-base font-bold text-gold-400 mb-2">🛡️ Gece Güvenliği</h3>
+            <ul class="text-xs text-cream-100 space-y-1.5 leading-relaxed">
+              <li>• Birlikte yürüyün; en sakin ve aydınlık yol Andrássy út.</li>
+              <li>• Telefon ve cüzdan mutlaka ön cepte olsun.</li>
+              <li>• İçkili gruplarla muhatap olmayın.</li>
+              <li>• Deák'ta durağın aydınlık, ana cadde tarafında bekleyin.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEKME 3: HAZIRLIK & ÇANTA (KALICI KONTROL LİSTESİ) -->
+    <!-- ===================================================================== -->
+    <section id="tab-hazirlik" class="tab-panel hidden space-y-4">
+      <div class="bg-white border border-cream-300 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex-1">
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-midnight-950">Hazırlık &amp; Çanta Listesi</h2>
+              <span id="checklist-percent-text" class="text-lg font-extrabold text-gold-600">0%</span>
+            </div>
+            <div class="w-full h-3 bg-cream-200 rounded-full overflow-hidden">
+              <div id="checklist-progress-bar" class="h-full bg-gradient-to-r from-gold-500 to-emerald-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+            <p id="checklist-count-text" class="text-xs text-slate-600 mt-2">İşaretlediğiniz maddeler otomatik kaydedilir.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              id="checklist-toggle-all-btn"
+              type="button"
+              onclick="toggleAllChecklistGroups()"
+              class="min-h-[44px] px-3.5 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-midnight-900 border border-cream-300 text-xs font-extrabold transition cursor-pointer"
+            >
+              Tümünü Aç
+            </button>
+            <button
+              type="button"
+              onclick="openResetModal()"
+              class="min-h-[44px] px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-extrabold transition cursor-pointer"
+            >
+              Sıfırla
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="checklist-groups-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEKME 4: ULAŞIM & BÜTÇE HESAPLAYICI -->
+    <!-- ===================================================================== -->
+    <section id="tab-butce" class="tab-panel hidden space-y-5">
+      <!-- Etkileşimli Bütçe Hesaplayıcı -->
+      <div class="bg-white border border-cream-300 rounded-2xl p-4 sm:p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-cream-200">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-gold-600">Referans Kur: 1.000 HUF ≈ 2,6 €</span>
+            <h2 class="font-serif text-2xl font-bold text-midnight-950 mt-0.5">Etkileşimli Bütçe Hesaplayıcı</h2>
+          </div>
+
+          <div class="inline-flex rounded-xl bg-cream-200 p-1 border border-cream-300 self-start">
+            <button id="budget-1p-btn" type="button" onclick="setBudgetPeople(1)" class="min-h-[40px] px-4 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer">1 Kişi</button>
+            <button id="budget-2p-btn" type="button" onclick="setBudgetPeople(2)" class="min-h-[40px] px-4 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer">2 Kişi (İkimiz)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
+          <!-- Sol: Sabitler + Sliderlar + B Planı Opsiyonları -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-300">
+                <div class="font-extrabold text-emerald-900">✓ Széchenyi (Ödendi)</div>
+                <div class="text-lg font-extrabold text-emerald-800 mt-0.5" id="lbl-szechenyi">€92</div>
+                <div class="text-[11px] text-emerald-700">2 kişi kabinli bilet</div>
+              </div>
+              <div class="p-3 rounded-xl bg-cream-100 border border-cream-300">
+                <div class="font-bold text-midnight-900">Ulaşım Bütçe Planı</div>
+                <div class="text-lg font-extrabold text-gold-600 mt-0.5" id="lbl-transport">11.500 HUF</div>
+                <div class="text-[11px] text-slate-600">24s + 1 bilet + 100E</div>
+              </div>
+              <div class="p-3 rounded-xl bg-cream-100 border border-cream-300">
+                <div class="font-bold text-midnight-900">Bazilika (İç Giriş)</div>
+                <div class="text-lg font-extrabold text-gold-600 mt-0.5" id="lbl-basilica">5.200 HUF</div>
+                <div class="text-[11px] text-slate-600">2.600 HUF / kişi</div>
+              </div>
+            </div>
+
+            <!-- Değişken Harcama Sliderları -->
+            <div class="bg-cream-50 border border-cream-300 rounded-xl p-4 space-y-4">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-midnight-900">Yemek &amp; Tatlı Tahmini (Kişi Başı)</div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="font-bold text-midnight-900">Retek Bisztró (Cmt Akşam)</span>
+                  <span class="font-extrabold text-gold-600"><span id="val-retek">12.000</span> HUF / kişi</span>
+                </div>
+                <input type="range" id="slider-retek" min="6000" max="18000" step="1000" value="12000" oninput="updateBudget()" class="w-full cursor-pointer" />
+                <div class="flex justify-between text-[10px] text-slate-500"><span>6.000</span><span>12.000</span><span>18.000</span></div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="font-bold text-midnight-900">Belli di Mamma / 2 Spaghi (Paz Akşam)</span>
+                  <span class="font-extrabold text-gold-600"><span id="val-szerecsen">6.000</span> HUF / kişi</span>
+                </div>
+                <input type="range" id="slider-szerecsen" min="3000" max="12000" step="500" value="6000" oninput="updateBudget()" class="w-full cursor-pointer" />
+                <div class="flex justify-between text-[10px] text-slate-500"><span>3.000</span><span>6.000</span><span>12.000</span></div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="font-bold text-midnight-900">New York Café (Tatlı + İçecek)</span>
+                  <span class="font-extrabold text-gold-600"><span id="val-nycafe">8.500</span> HUF / kişi</span>
+                </div>
+                <input type="range" id="slider-nycafe" min="7000" max="10000" step="500" value="8500" oninput="updateBudget()" class="w-full cursor-pointer" />
+                <div class="flex justify-between text-[10px] text-slate-500"><span>7.000</span><span>8.500</span><span>10.000</span></div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="font-bold text-midnight-900">Öğle &amp; Atıştırmalık (Lángos + Bors + Molnár's + Pazar)</span>
+                  <span class="font-extrabold text-gold-600"><span id="val-casual">13.500</span> HUF / kişi</span>
+                </div>
+                <input type="range" id="slider-casual" min="9500" max="20000" step="500" value="13500" oninput="updateBudget()" class="w-full cursor-pointer" />
+                <div class="flex justify-between text-[10px] text-slate-500"><span>9.500 (Sade)</span><span>13.500 (Plan)</span><span>20.000 (Bol)</span></div>
+              </div>
+            </div>
+
+            <!-- Opsiyonel B Planı Eklemeleri (Katlanabilir) -->
+            <div class="bg-cream-50 border border-cream-300 rounded-xl overflow-hidden">
+              <button
+                id="budget-opts-toggle-btn"
+                type="button"
+                onclick="toggleSection('budget-opts')"
+                aria-expanded="false"
+                class="w-full min-h-[44px] px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-cream-100 transition cursor-pointer"
+              >
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-midnight-900">Opsiyonel B Planı Eklemeleri</span>
+                  <span id="budget-opts-badge" class="hidden px-1.5 py-0.5 rounded-md bg-gold-500 text-midnight-950 text-[10px] font-extrabold"></span>
+                </div>
+                <svg id="budget-opts-chevron" class="w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div id="budget-opts-body" class="hidden p-3 pt-2 border-t border-cream-200 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <label class="min-h-[48px] flex items-center gap-3 p-3 rounded-xl bg-cream-50 border border-cream-300 cursor-pointer hover:border-gold-500">
+                  <input type="checkbox" id="opt-bolt-deak" onchange="updateBudget()" class="w-4 h-4 accent-amber-600 shrink-0" />
+                  <div>
+                    <div class="font-bold text-midnight-950">Plan B · Bolt Deák</div>
+                    <div class="text-[11px] text-gold-600 font-semibold">+2.250 HUF (toplam)</div>
+                  </div>
+                </label>
+                <label class="min-h-[48px] flex items-center gap-3 p-3 rounded-xl bg-cream-50 border border-cream-300 cursor-pointer hover:border-gold-500">
+                  <input type="checkbox" id="opt-taxi-airport" onchange="updateBudget()" class="w-4 h-4 accent-amber-600 shrink-0" />
+                  <div>
+                    <div class="font-bold text-midnight-950">Plan C · Taksi Havalimanı</div>
+                    <div class="text-[11px] text-mulled-600 font-semibold">+14.500 HUF (toplam)</div>
+                  </div>
+                </label>
+                <label class="min-h-[48px] flex items-center gap-3 p-3 rounded-xl bg-cream-50 border border-cream-300 cursor-pointer hover:border-gold-500">
+                  <input type="checkbox" id="opt-citadella" onchange="updateBudget()" class="w-4 h-4 accent-amber-600 shrink-0" />
+                  <div>
+                    <div class="font-bold text-midnight-950">Citadella / Batthyány (90 dk Bilet)</div>
+                    <div class="text-[11px] text-gold-600 font-semibold">+850 HUF / kişi</div>
+                  </div>
+                </label>
+                <label class="min-h-[48px] flex items-center gap-3 p-3 rounded-xl bg-cream-50 border border-cream-300 cursor-pointer hover:border-gold-500">
+                  <input type="checkbox" id="opt-bastion" onchange="updateBudget()" class="w-4 h-4 accent-amber-600 shrink-0" />
+                  <div>
+                    <div class="font-bold text-midnight-950">Balıkçı Tabyası Üst Kule</div>
+                    <div class="text-[11px] text-gold-600 font-semibold">+1.700 HUF / kişi</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sağ: Canlı Toplam + HUF↔EUR Çevirici -->
+          <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+            <div class="bg-midnight-900 text-cream-50 rounded-2xl p-5 border-2 border-gold-500/60 space-y-4 shadow-md">
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-gold-400" id="budget-summary-title">Yerinde Harcama Tahmini (2 Kişi)</div>
+                <div class="font-serif text-3xl sm:text-4xl font-extrabold text-white mt-1" id="total-onsite-huf">0 HUF</div>
+                <div class="text-xl font-extrabold text-gold-400 mt-0.5" id="total-onsite-eur">≈ €0</div>
+              </div>
+
+              <div class="pt-3 border-t border-white/15 space-y-1.5 text-xs">
+                <div class="flex justify-between text-emerald-300 font-semibold">
+                  <span>Ödendi: Széchenyi Termal</span>
+                  <span id="summary-paid-eur">€92</span>
+                </div>
+                <div class="flex justify-between text-white font-extrabold text-sm pt-1">
+                  <span>Genel Toplam (Hamam Dahil)</span>
+                  <span class="text-gold-300" id="total-grand-eur">≈ €0</span>
+                </div>
+              </div>
+
+              <p class="text-[11px] text-slate-300 leading-relaxed">
+                Restoran hesaplarına %12–15 servis ücreti otomatik eklenir; üstüne bahşiş gerekmez. POS cihazında <strong>daima HUF</strong> seçin.
+              </p>
+            </div>
+
+            <!-- Hızlı HUF ↔ EUR Çevirici -->
+            <div class="bg-cream-100 border border-cream-300 rounded-2xl p-4">
+              <div class="flex items-center justify-between text-xs font-extrabold text-midnight-900 mb-2.5">
+                <span>💱 Hızlı HUF ↔ EUR Çevirici</span>
+                <span class="text-[11px] font-semibold text-slate-600">1.000 HUF ≈ 2,6 €</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="conv-huf" class="text-[11px] font-bold text-slate-600 block mb-1">Forint (HUF)</label>
+                  <input type="number" id="conv-huf" value="10000" oninput="convertCurrency('HUF')" class="min-h-[44px] w-full px-3 py-2 rounded-xl bg-white border border-cream-300 text-sm font-extrabold text-midnight-950 focus:outline-none focus:border-gold-500" />
+                </div>
+                <div>
+                  <label for="conv-eur" class="text-[11px] font-bold text-slate-600 block mb-1">Euro (EUR)</label>
+                  <input type="number" id="conv-eur" value="26.0" step="0.5" oninput="convertCurrency('EUR')" class="min-h-[44px] w-full px-3 py-2 rounded-xl bg-white border border-cream-300 text-sm font-extrabold text-gold-600 focus:outline-none focus:border-gold-500" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BKK 2026 Kuralları & Bedava Omurga (Katlanabilir) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="lg:col-span-7 bg-white border border-cream-300 rounded-2xl shadow-sm overflow-hidden">
+          <button
+            id="bkk-rules-toggle-btn"
+            type="button"
+            onclick="toggleSection('bkk-rules')"
+            aria-expanded="false"
+            class="w-full min-h-[52px] px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-cream-50 transition cursor-pointer"
+          >
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <span class="font-serif text-base sm:text-lg font-bold text-midnight-950">🚇 BKK 2026 Tarifeleri &amp; Pay&amp;GO</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">2 Kişi: 11.500 HUF</span>
+            </div>
+            <svg id="bkk-rules-chevron" class="w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div id="bkk-rules-body" class="hidden p-4 pt-3 border-t border-cream-200 space-y-3">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-cream-50 border border-cream-300">
+                <div class="text-slate-600">Tek Bilet (App)</div>
+                <div class="font-extrabold text-midnight-950 text-base">500 HUF</div>
+                <div class="text-[10px] text-slate-500">Otobüste 700 HUF</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-cream-50 border border-cream-300">
+                <div class="text-slate-600">90 Dakikalık</div>
+                <div class="font-extrabold text-midnight-950 text-base">850 HUF</div>
+                <div class="text-[10px] text-slate-500">Aktarmalı</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-300">
+                <div class="text-emerald-800 font-bold">24 Saatlik ★</div>
+                <div class="font-extrabold text-emerald-950 text-base">2.750 HUF</div>
+                <div class="text-[10px] text-emerald-700">Alınca 2 dk sonra başlar</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-cream-50 border border-cream-300">
+                <div class="text-slate-600">72 Saatlik</div>
+                <div class="font-extrabold text-midnight-950 text-base">5.750 HUF</div>
+                <div class="text-[10px] text-slate-500">48 saatlik yok</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-300">
+                <div class="text-amber-900 font-bold">100E Havalimanı ★</div>
+                <div class="font-extrabold text-midnight-950 text-base">2.500 HUF</div>
+                <div class="text-[10px] text-amber-800">Pay&amp;GO geçerli</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200">
+                <div class="text-rose-800 font-bold">Havalimanı Taksi</div>
+                <div class="font-extrabold text-rose-950 text-base">13–16.3K</div>
+                <div class="text-[10px] text-rose-700">2.100 + 520/km</div>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs text-slate-700 leading-relaxed pt-1">
+              <p><strong>• Neden 72 saatlik değil?</strong> Pazar öğleden sonra hep yürüyorsunuz; 72 saatlik kart ikiniz için 5.000 HUF daha pahalı. 24s kartı Cmt ~10:50'de alınca Pazar ~10:50'ye kadar (hamama M1 dahil) her şey ücretsiz; sonra sadece 1 tek bilet (500 HUF) yetiyor.</p>
+              <p class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 font-medium">
+                <strong>⚠️ Tramvayda Pay&amp;GO YOK!</strong> Metro turnikelerinde ve 100E'de banka kartı okutulur; ancak Pazar 47/49 tramvayı için tek bileti mutlaka önceden BudapestGO'dan alıp binerken QR/NFC okutun. Telefon kapanırsa bilet yok sayılır → powerbank şart.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bedava Omurga (Katlanabilir) -->
+        <div class="lg:col-span-5 bg-white border border-emerald-300 rounded-2xl shadow-sm overflow-hidden">
+          <button
+            id="free-spine-toggle-btn"
+            type="button"
+            onclick="toggleSection('free-spine')"
+            aria-expanded="false"
+            class="w-full min-h-[52px] px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-emerald-50/40 transition cursor-pointer"
+          >
+            <span class="font-serif text-base sm:text-lg font-bold text-emerald-900">🎁 Bedava Omurga (13 Ücretsiz Durak)</span>
+            <svg id="free-spine-chevron" class="w-4 h-4 text-emerald-700 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="free-spine-body" class="hidden p-4 pt-3 border-t border-emerald-100">
+            <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200">🎄 Noel Pazarları</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200">🏰 Balıkçı Tabyası Alt Teras</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200">🌅 Buda Sarayı Terası</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200">⛰️ Citadella (Park Ücretsiz)</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200">🌉 Zincirli &amp; Özgürlük Köprüleri</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200">🏛️ Parlamento Dışı</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200">👞 Ayakkabılar Anıtı</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200">✨ Andrássy út</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200">🗿 Kahramanlar Meydanı</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200">🏯 Vajdahunyad Kalesi</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200">🎨 Yahudi Mahallesi &amp; Szimpla Çiftçi Pazarı</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200">🧺 Merkez Hal</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200">🚶 Váci utca &amp; Tuna Kıyısı</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEKME 5: REHBER & UYARILAR (ALKOLSÜZ · DOMUZ ETSİZ · 2026) -->
+    <!-- ===================================================================== -->
+    <section id="tab-rehber" class="tab-panel hidden space-y-5">
+      <!-- Sihirli Sorular + İçecek Sözlüğü -->
+      <div class="bg-white border border-cream-300 rounded-2xl p-4 sm:p-6 shadow-sm space-y-5">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Pazarlarda ve Restoranlarda Cep Rehberi</span>
+          <h2 class="font-serif text-2xl font-bold text-midnight-950 mt-0.5">🌿 Alkolsüz &amp; Domuz Etsiz Rehber</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300">
+            <div class="text-[11px] font-extrabold uppercase text-emerald-800">Sihirli Soru 1 · İçecek</div>
+            <div class="font-serif text-2xl font-extrabold text-midnight-950 mt-1">“Alkoholmentes?”</div>
+            <div class="text-xs font-bold text-emerald-800 mt-0.5">Okunuş: al-ko-hol-men-teş</div>
+            <div class="text-xs text-slate-700 mt-1">= Alkolsüz mü?</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50 border-2 border-rose-300">
+            <div class="text-[11px] font-extrabold uppercase text-rose-800">Sihirli Soru 2 · Yemek</div>
+            <div class="font-serif text-2xl font-extrabold text-midnight-950 mt-1">“Does it contain pork?”</div>
+            <div class="text-xs font-bold text-rose-800 mt-0.5">Kıymalı yemeklerde mutlaka sorun</div>
+            <div class="text-xs text-slate-700 mt-1"><strong>sertés</strong> = domuz · <strong>szalonna</strong> = domuz pastırması</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-300">
+            <div class="text-[11px] font-extrabold uppercase text-amber-900">Pazar Kuralı · Depozito</div>
+            <div class="font-serif text-2xl font-extrabold text-midnight-950 mt-1">“Pohárpénz”</div>
+            <div class="text-xs font-bold text-amber-900 mt-0.5">Bardak depozitosu</div>
+            <div class="text-xs text-slate-700 mt-1">Bardağı iade edince paranızı geri alırsınız (isterseniz hatıra saklayın).</div>
+          </div>
+        </div>
+
+        <!-- İçecek Sözlüğü & Güvenli/Riskli Yemekler (Katlanabilir) -->
+        <div class="border border-cream-300 rounded-2xl overflow-hidden bg-cream-50/40">
+          <button
+            id="rehber-food-toggle-btn"
+            type="button"
+            onclick="toggleSection('rehber-food')"
+            aria-expanded="false"
+            class="w-full min-h-[48px] px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-cream-100 transition cursor-pointer"
+          >
+            <span class="font-bold text-xs sm:text-sm text-midnight-950">☕ Macarca İçecek Sözlüğü · ✅ Güvenli / ⛔ Domuz Riskli Yemekler</span>
+            <svg id="rehber-food-chevron" class="w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div id="rehber-food-body" class="hidden p-4 pt-3 border-t border-cream-200 space-y-4 bg-white">
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-midnight-900 mb-2">☕ Macarca Sıcak İçecek Sözlüğü</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
+                <div class="p-2.5 rounded-xl bg-cream-100 border border-cream-300">
+                  <div class="font-extrabold text-midnight-950 text-sm">Forró csoki</div>
+                  <div class="text-slate-700 mt-0.5">Sıcak çikolata</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-cream-100 border border-cream-300">
+                  <div class="font-extrabold text-midnight-950 text-sm">Alkoholmentes forralt bor</div>
+                  <div class="text-slate-700 mt-0.5">Alkolsüz sıcak şarap</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-cream-100 border border-cream-300">
+                  <div class="font-extrabold text-midnight-950 text-sm">Forralt almalé</div>
+                  <div class="text-slate-700 mt-0.5">Baharatlı sıcak elma suyu</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-cream-100 border border-cream-300">
+                  <div class="font-extrabold text-midnight-950 text-sm">Meggylé</div>
+                  <div class="text-slate-700 mt-0.5">Vişne suyu</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-300">
+                <h3 class="font-extrabold text-emerald-900 text-sm mb-2">✅ Yemekte Güvenli</h3>
+                <ul class="text-xs sm:text-sm text-slate-800 space-y-1.5 leading-relaxed">
+                  <li>• <strong>Lángos:</strong> Peynirli-ekşi kremalı (sajtos-tejfölös) veya sarımsaklı (fokhagymás)</li>
+                  <li>• <strong>Kürtőskalács</strong> (baca keki), <strong>közlenmiş kestane</strong>, <strong>rétes</strong> (strudel)</li>
+                  <li>• <strong>Gulyás</strong> (dana), <strong>csirkepaprikás</strong> (tavuk paprikaş), <strong>marhapörkölt</strong> (dana yahni), <strong>halászlé</strong> (balık çorbası)</li>
+                </ul>
+                <div class="mt-3 pt-2 border-t border-emerald-200 flex flex-wrap gap-3 text-xs font-bold text-emerald-900">
+                  <span>csirke = tavuk</span>
+                  <span>marha = dana</span>
+                  <span>hal = balık</span>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-300 flex flex-col justify-between gap-3">
+                <div>
+                  <h3 class="font-extrabold text-rose-900 text-sm mb-2">⛔ Uzak Durun (Domuz Riskli)</h3>
+                  <ul class="text-xs sm:text-sm text-rose-950 space-y-1.5 leading-relaxed">
+                    <li>• <strong>Kolbász</strong> ve ızgara sosis tezgâhları (neredeyse tamamı domuz)</li>
+                    <li>• <strong>Szalonna</strong> (domuz pastırması)</li>
+                    <li>• <strong>Töltött káposzta</strong> (genelde domuz kıymalı lahana sarması)</li>
+                    <li>• <strong>Sertés</strong> = domuz eti (menüde görürseniz seçmeyin)</li>
+                  </ul>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white border border-rose-200 text-xs text-slate-800">
+                  <strong>Pazar Fiyat Ref. (2025):</strong> Peynirli lángos ~2.900 · Kürtőskalács ~3.300 · Dana pörkölt ~6.800 HUF. ⚠️ Bazı tezgâhlar <strong>100 g fiyatı</strong> yazar, tartmadan önce sorun!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2026 Güncellemeleri (Katlanabilir) -->
+      <div class="bg-white border border-cream-300 rounded-2xl shadow-sm overflow-hidden">
+        <button
+          id="rehber-2026-toggle-btn"
+          type="button"
+          onclick="toggleSection('rehber-2026')"
+          aria-expanded="false"
+          class="w-full min-h-[52px] px-4 sm:px-5 py-3 flex items-center justify-between gap-2 text-left hover:bg-cream-50 transition cursor-pointer"
+        >
+          <div>
+            <div class="font-serif text-base sm:text-lg font-bold text-midnight-950">📢 2026 Güncellemeleri</div>
+            <div class="text-[11px] text-slate-500">Kapalı yerler (Ruszwurm, Gellért), Széchenyi kuralları, bilet &amp; pazar saatleri</div>
+          </div>
+          <svg id="rehber-2026-chevron" class="w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div id="rehber-2026-body" class="hidden p-4 sm:p-5 pt-3 border-t border-cream-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200">
+            <div class="font-extrabold text-rose-900">🚫 Ruszwurm Pastanesi KAPALI</div>
+            <p class="text-slate-700 mt-1">Ağustos 2025'te kapandı; eski yazılar hâlâ önerir.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200">
+            <div class="font-extrabold text-rose-900">🚫 Gellért Kaplıcası KAPALI</div>
+            <p class="text-slate-700 mt-1">Restorasyonda, 2028'e kadar kapalı.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="font-extrabold text-emerald-900">✅ Citadella AÇIK &amp; Ücretsiz</div>
+            <p class="text-slate-700 mt-1">Mart 2026'da yenilenerek açıldı. Park ve teraslar ücretsiz (kışın ~08:00–22:00); “Szabadság Bástyája” sergisi 4.900 HUF (18:00'e kadar).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-cream-100 border border-cream-300">
+            <div class="font-extrabold text-midnight-950">🎟️ Bazilika Artık Biletli</div>
+            <p class="text-slate-700 mt-1">İç 2.600 HUF · Kule+hazine 5.000 · Kombine 6.800 HUF.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-cream-100 border border-cream-300">
+            <div class="font-extrabold text-midnight-950">🏰 Tabya, Hal &amp; Hamam</div>
+            <p class="text-slate-700 mt-1">Tabya üst kule 09–19 arası 1.700 HUF (kart), alt bedava. Merkez Hal Pazar 10:00–16:00 açık.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200">
+            <div class="font-extrabold text-rose-900">♨️ Széchenyi: Kiralama Yok</div>
+            <p class="text-slate-700 mt-1">Standart biletle havlu/bornoz kiralanmıyor, yalnızca satılıyor (havlu 20–30 €, terlik 12–15 €; terlik zorunlu). Phoenix saunası mayosuz ve karışık. Pazar açılış 08:00, 14 yaş sınırı var.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-cream-100 border border-cream-300">
+            <div class="font-extrabold text-midnight-950">🎄 Noel Pazarları &amp; Taksi</div>
+            <p class="text-slate-700 mt-1">Bazilika 11–23 (Cmt)/22 (Paz), 3D ışık 17:30'dan itibaren 30 dk'da bir. Vörösmarty 11–22 (Cmt)/21 (Paz). Tabya yanındaki <strong>Advent Budán 29 Kas Pazar</strong> açılır (Cmt kapalı). Taksi (1 Ağu 2026): 2.100 + 520 HUF/km.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 Kritik Uyarı + B Planları (Katlanabilir) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="lg:col-span-7 bg-white border border-rose-200 rounded-2xl shadow-sm overflow-hidden">
+          <button
+            id="rehber-warnings-toggle-btn"
+            type="button"
+            onclick="toggleSection('rehber-warnings')"
+            aria-expanded="false"
+            class="w-full min-h-[52px] px-4 sm:px-5 py-3 flex items-center justify-between gap-2 text-left hover:bg-rose-50/40 transition cursor-pointer"
+          >
+            <div>
+              <div class="font-serif text-base sm:text-lg font-bold text-rose-900">⚠️ 7 Kritik Uyarı</div>
+              <div class="text-[11px] text-rose-700/80">Kontrolör cezası, DCC tuzağı, servis ücreti, tuzaklar</div>
+            </div>
+            <svg id="rehber-warnings-chevron" class="w-4 h-4 text-rose-700 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div id="rehber-warnings-body" class="hidden p-4 sm:p-5 pt-3 border-t border-rose-100 space-y-2 text-xs sm:text-sm text-slate-800">
+            <div class="p-3 rounded-xl bg-cream-50 border border-cream-300"><strong>1) BKK Kontrolör Cezası:</strong> Özellikle Deák'ta turist bekliyorlar; ceza <strong>16.000–30.000 HUF</strong>. 24s kart riski bitirir.</div>
+            <div class="p-3 rounded-xl bg-cream-50 border border-cream-300"><strong>2) Döviz &amp; DCC Tuzağı:</strong> Bozdurmayın, her yerde kart geçiyor; POS'ta <strong>daima HUF</strong> seçin ve ekrandaki tutarın sıfır sayısını kontrol edin. Turuncu "Interchange" ve Euronet ATM'lerinden uzak durun.</div>
+            <div class="p-3 rounded-xl bg-cream-50 border border-cream-300"><strong>3) Pazar Yemeği:</strong> Gezin ama ana öğünü pazarda yemeyin (iki sokak arkada yarı fiyatı). İstisna: Bazilika sabit fiyatlı tabak (1.600 HUF).</div>
+            <div class="p-3 rounded-xl bg-cream-50 border border-cream-300"><strong>4) Otomatik Servis Ücreti:</strong> %12–15 hesaba eklenir; eklenmişse üstüne bahşiş vermeyin.</div>
+            <div class="p-3 rounded-xl bg-cream-50 border border-cream-300"><strong>5) Váci / Vörösmarty Enayi Avcıları:</strong> Yol sorma bahanesiyle bara götürenlere durmayın, yürümeye devam edin.</div>
+            <div class="p-3 rounded-xl bg-cream-50 border border-cream-300"><strong>6) Fiyat Artışı:</strong> Fiyatlar ciddi arttı; 1.000 HUF ≈ 2,6 €.</div>
+            <div class="p-3 rounded-xl bg-cream-50 border border-cream-300"><strong>7) VII. Bölge Geceleri:</strong> Király u. &amp; Gozsdu hafta sonu gece kalabalık/gürültülü; değerli eşyalar ön cepte.</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white border border-cream-300 rounded-2xl shadow-sm overflow-hidden">
+          <button
+            id="rehber-planb-toggle-btn"
+            type="button"
+            onclick="toggleSection('rehber-planb')"
+            aria-expanded="false"
+            class="w-full min-h-[52px] px-4 sm:px-5 py-3 flex items-center justify-between gap-2 text-left hover:bg-cream-50 transition cursor-pointer"
+          >
+            <div>
+              <div class="font-serif text-base sm:text-lg font-bold text-midnight-950">🔄 B Planları &amp; Bilerek Çıkarılanlar</div>
+              <div class="text-[11px] text-slate-500">Yağmur, erken mum töreni, zaman sıkışırsa</div>
+            </div>
+            <svg id="rehber-planb-chevron" class="w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div id="rehber-planb-body" class="hidden p-4 sm:p-5 pt-3 border-t border-cream-200 space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <div class="p-3 rounded-xl bg-sky-50 border border-sky-200">
+              <strong class="text-sky-900">🌧️ Yağmur veya Erken Mum Töreni:</strong> Tabya'nın kemerli galerileri kuru manzara verir. Citadella yerine Szent Gellért tér'den 19/41 tramvayı ile <strong>Batthyány tér</strong> (~10 dk), ardından M2 ile Deák → Bazilika (tek <strong>850 HUF 90 dk bilet</strong> ikisini de kapsar).
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <strong class="text-amber-950">⏱️ Pazar Merkez Hal:</strong> Pazar kısmen açık olduğu için 10–15 dakikalık hızlı mimari &amp; fotoğraf molası olarak planlandı; zaman daralırsa pas geçip direkt Özgürlük Köprüsü'ne yürüyün.
+            </div>
+            <div class="p-3 rounded-xl bg-cream-100 border border-cream-300">
+              <strong class="text-midnight-950">🌃 Szimpla Kert Gece:</strong> Cmt 22:00 sonrası enerjiniz varsa Vörösmarty'den 12 dk; giriş ücretsiz, soft içecek var.
+            </div>
+            <div class="p-3 rounded-xl bg-cream-100 border border-cream-300">
+              <strong class="text-midnight-950">✂️ Bilerek Çıkarılanlar:</strong> <strong>Bazilika Kulesi</strong> (5.000 HUF — Tabya ve Citadella ücretsiz) ve <strong>Parlamento İç Turu</strong> (2 saat + ön bilet).
+            </div>
+            <p class="text-[11px] text-slate-500 pt-2 border-t border-cream-200">
+              Advent mum töreni saatini Cmt akşamı
+              <a href="https://adventbazilika.hu/en/programs" target="_blank" rel="noopener noreferrer" class="font-bold text-gold-600 underline">adventbazilika.hu/en/programs</a>
+              adresinden kontrol edin.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- SIFIRLAMA ONAY MODALI (alert/confirm KULLANILMAZ) -->
+  <!-- ======================================================================= -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-[900] bg-midnight-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-cream-300 rounded-2xl max-w-sm w-full p-5 shadow-2xl">
+      <h3 class="font-serif text-xl font-bold text-midnight-950">Listeyi Sıfırla?</h3>
+      <p class="text-xs sm:text-sm text-slate-600 mt-2 mb-5">
+        Tüm işaretlemeleriniz varsayılan haline dönecek (Széchenyi bileti alındı ✓ olarak kalır).
+      </p>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" onclick="closeResetModal()" class="min-h-[44px] px-4 py-2 rounded-xl bg-cream-200 hover:bg-cream-300 text-midnight-900 font-bold text-xs cursor-pointer">Vazgeç</button>
+        <button type="button" onclick="confirmResetChecklist()" class="min-h-[44px] px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-600 text-white font-bold text-xs cursor-pointer">Evet, Sıfırla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet JS (unpkg) -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <script>
+    /* =========================================================================
+       1. GÜVENLİ DEPOLAMA (GOOGLE SITES IFRAME / SAFARI SANDBOX UYUMLU)
+       ========================================================================= */
+    const memoryStorage = {};
+    function safeStorageGet(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+      }
+    }
+    function safeStorageSet(key, value) {
+      memoryStorage[key] = value;
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {
+        // Iframe sandbox içinde sessizce bellek içi yedek kullanılır
+      }
+    }
+    function safeStorageRemove(key) {
+      delete memoryStorage[key];
+      try {
+        window.localStorage.removeItem(key);
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       2. GOOGLE MAPS ÇEVRİMDIŞI KOORDİNAT LİNK YARDIMCISI
+       ========================================================================= */
+    function buildMapsUrl(coords, travelMode = "walking") {
+      const [lat, lng] = coords;
+      return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=${travelMode}`;
+    }
+
+    /* =========================================================================
+       3. TAM v5.3 GEZİ VERİ SETİ (1. GÜN 15 DURAK, 2. GÜN 19 DURAK)
+       ========================================================================= */
+    const ITINERARY_DATA = {
+      day1: {
+        title: "1. Gün · Cumartesi 28 Kasım",
+        logic: "Günün Mantığı: İnişte çantalarla Peşte anıtları (Lángos, Bazilika, Parlamento); 14:00 Airbnb giriş & kısa dinlenme; 14:45 Kaleye çıkış ve 15:56 gün batımı Tabya'da; karanlıkta ışıklı köprü, akşam yemeği ve iki büyük Noel pazarı.",
+        lineColor: "#C8922D",
+        stops: [
+          {
+            id: "d1-1", num: 1, time: "10:00–11:45", title: "Budapeşte Havalimanı (BUD) → Deák Ferenc tér",
+            coords: [47.4385, 19.2523], travelMode: "transit", categories: ["transport"], pinColor: "#0369A1",
+            summary: "İniş 10:00 (çıkış ≈ 10:45). 24s kartı bagaj bandında al → 200E + M3 (~70 dk).",
+            details: "İniş 10:00; Schengen dışı pasaport kuyruğu olabilir (çıkış ≈ 10:45). 24 saatlik kartı (2.750 HUF) bagaj bandında BudapestGO'dan alın (2 dk sonra başlar) → 200E → Kőbánya-Kispest → M3 → Deák Ferenc tér. ⚠️ <strong>100E'ye binmeyin:</strong> ayrı bilet ister, 24s kart geçmez. Havalimanında döviz bozdurmayın; taksi gerekirse yalnızca resmi Főtaxi standı. Airbnb girişi 14:00 olduğu için çantalarla doğrudan Peşte turuna başlıyorsunuz.",
+            meta: { price: "2.750 HUF (24s kart)" }
+          },
+          {
+            id: "d1-2", num: 2, time: "11:50–12:25", title: "Öğle · Retró Lángos",
+            coords: [47.5032, 19.0552], travelMode: "walking", categories: ["food"], pinColor: "#BE123C",
+            summary: "Deák'tan ~5 dk yürüme. Sajtos-tejfölös (peynir+ekşi krema) veya sarımsaklı. Hafif tutun!",
+            details: "Her gün 11:00'de açılıyor; öğle kalabalığından önce gelin. ⚠️ Kolbászos/szalonnás olanlar domuz. Kızartma yağını da sorun: “Is it fried in lard (zsír)?” — ayçiçek yağı (napraforgó) ise sorun yok. Akşam yemeği 18:00 olduğu için bir lángosu paylaşmak yeter.",
+            meta: { address: "Bajcsy-Zsilinszky út 25", price: "~3.000 HUF/kişi" }
+          },
+          {
+            id: "d1-3", num: 3, time: "12:30–12:55", title: "Aziz Stefan Bazilikası (İç)",
+            coords: [47.5009, 19.0540], travelMode: "walking", categories: ["market"], pinColor: "#047857",
+            summary: "3 dk yürüme. Bilet 2.600 HUF/kişi (artık bağış değil). I. István'ın mumyalanmış sağ eli burada.",
+            details: "Cumartesi 09:00–17:45 (bilet 17:15'e kadar); hafta sonu düğünler girişi kısıtlayabilir. ⚠️ Büyük bagaj ve yiyecek-içecek içeri alınmıyor — çantalarınız küçük ama girişte sorulabilir; omuz ve diz kapalı olsun. Kutsal Sağ El (Szent Jobb) ana sunağın sol arkasındaki şapelde. Kule (5.000 HUF) bilinçli olarak çıkarıldı.",
+            meta: { price: "2.600 HUF/kişi" }
+          },
+          {
+            id: "d1-4", num: 4, time: "13:00–13:15", title: "Özgürlük Meydanı (Szabadság tér)",
+            coords: [47.5042, 19.0504], travelMode: "walking", categories: ["market"], pinColor: "#047857",
+            summary: "Düz, kesintisiz Peşte anıtları yürüyüş rotasının başlangıcı.",
+            details: "Kuzey ucunda Sovyet Kurtuluş Anıtı (dikilitaş), hemen yanında ABD Büyükelçiliği ve Reagan heykeli. Güney ucunda 2014'te dikilen tartışmalı “Alman İşgali Kurbanları” anıtı ve önünde halkın fotoğraf, taş ve mektuplarla kurduğu “Eleven Emlékmű” (Yaşayan Anıt). Meydanı Macar Merkez Bankası ve eski Borsa Sarayı çevreliyor.",
+            meta: { price: "Ücretsiz" }
+          },
+          {
+            id: "d1-5", num: 5, time: "13:15–13:30", title: "Macaristan Parlamentosu (Dış)",
+            coords: [47.5071, 19.0457], travelMode: "walking", categories: ["market"], pinColor: "#047857",
+            summary: "Meydandan ve Tuna nehir cephesinden izleyin.",
+            details: "İç tur 2 saat sürüp önceden bilet istediği için programda yok. 💡 Meydanın karşısındaki Tarım Bakanlığı cephesindeki küçük metal toplar, 25 Ekim 1956 “Kanlı Perşembe” kurşun izlerini işaretliyor — kaçırmayın. Parlamento'nun kartpostal görüntüsü karşı yakadan çıkar: bugün Tabya'dan, Pazar B planında Batthyány tér'den.",
+            meta: { price: "Ücretsiz" }
+          },
+          {
+            id: "d1-6", num: 6, time: "13:30–13:45", title: "Tuna Kıyısındaki Ayakkabılar Anıtı",
+            coords: [47.5039, 19.0448], travelMode: "walking", categories: ["market"], pinColor: "#047857",
+            summary: "Kısa sessiz mola; ardından Kossuth Lajos tér üzerinden 14:00 girişi için Airbnb'ye geçiş.",
+            details: "60 çift demir ayakkabı (2005), 1944–45'te Ok Haçlılar tarafından Tuna kıyısında kurşunlanan Yahudileri anıyor — ayakkabıların içine basmayın, poz vermeyin. ⚠️ Rakpart yolu hızlı; yalnızca ışıklı yaya geçidinden geçin. Sonra Kossuth Lajos tér'den 70 troleybüsü (veya M2 → Deák → M1 Vörösmarty u.) ile ~15 dk'da Airbnb (24s kart dahil).",
+            meta: { price: "Ücretsiz" }
+          },
+          {
+            id: "d1-7", num: 7, time: "14:00–14:40", title: "🏠 Airbnb Giriş & Kısa Dinlenme (Király u. 75)",
+            coords: [47.5043, 19.0677], travelMode: "transit", categories: ["transport"], pinColor: "#0369A1",
+            summary: "14:00 check-in! Çantaları bırakıp dinlenin; ⏱️ 14:50'den geç çıkarsanız Buda Sarayı terasını atlayın.",
+            details: "Kossuth Lajos tér'den 70 troleybüsü (Király u. hattı) ya da M2+M1 ile 15 dk'da kapıdasınız. 35–40 dk dinlenip akşam soğuğuna göre giyinin (termal içlik, bere, eldiven); telefon ve powerbank'ı şarja takın — soğukta şarj hızlı bitiyor. Gün batımı 15:56: ideal çıkış 14:45; 14:50'yi geçerseniz Buda Sarayı terasını atlayıp doğrudan Tabya'ya gidin.",
+            meta: { address: "Király u. 75 (VII. Bölge)", price: "24s Kart Dahil" }
+          },
+          {
+            id: "d1-8", num: 8, time: "14:45–15:20", title: "Kaleye · M1 + 16 Otobüsü (Deák Ferenc tér)",
+            coords: [47.4979, 19.0543], travelMode: "transit", categories: ["transport"], pinColor: "#0369A1",
+            summary: "M1 + 16 otobüsü ~30–40 dk sürer. ⏱️ 14:50 KURALI: Geç çıkarsanız doğrudan Szentháromság tér'de inin!",
+            details: "16 otobüsü Deák Ferenc tér'den kalkar, Zincirli Köprü'den geçip Kale'ye çıkar (24s kart dahil). 💡 Otobüste sağ tarafta durun: köprüden geçerken Parlamento sağınızda kalır. Cumartesi öğleden sonra otobüs dolu gelebilir; sık geçtiği için bir sonrakini beklemek sorun değil. Köprüyü akşam ışıklar yanınca yürüyerek geçeceksiniz.",
+            planB: "Evden 14:50'den geç çıkarsanız Buda Sarayı terasını atlayın: 16 otobüsünde Dísz tér yerine bir sonraki durak olan Szentháromság tér'de inip doğrudan Balıkçı Tabyası'na yürüyün (15:56 gün batımı garanti).",
+            meta: { price: "24s Kart Dahil" }
+          },
+          {
+            id: "d1-9", num: 9, time: "15:20–15:35", title: "Buda Sarayı Terası (14:50'den Önce Çıktıysanız)",
+            coords: [47.4962, 19.0396], travelMode: "walking", categories: ["market"], pinColor: "#047857",
+            summary: "Altın ışıkta Tuna & Peşte panoraması. ⏱️ Evden 14:50'den geç çıktıysanız bu durağı atlayın!",
+            details: "Dísz tér'den 5 dk; teras ücretsiz. Füniküler üst istasyonunun yanındaki Turul kuşu heykeli ve Habsburg Kapısı en iyi fotoğraf noktası; güneye Tuna, Zincirli Köprü ve Peşte. 15:40'ta Tabya'ya geçin; evden 14:50 sonrası çıktıysanız bu durağı atlayın.",
+            meta: { price: "Ücretsiz" }
+          },
+          {
+            id: "d1-10", num: 10, time: "15:35–16:45", title: "★★ Balıkçı Tabyası — GÜNÜN KİLİT ANI",
+            coords: [47.5022, 19.0348], travelMode: "walking", categories: ["key", "market"], pinColor: "#B45309",
+            summary: "15:56 gün batımı, 16:00–16:30 mavi saat! Parlamento ve köprü ışıkları yanıyor (Cmt burada pazar yok).",
+            details: "Parlamento'ya bakan cephede 15:40'ta yer tutun. Üst kule 19:00'a kadar 1.700 HUF (yalnız kart); alt seviyeler 24 saat bedava, manzara pratikte aynı. ⚠️ Gün batımında şehrin en kalabalık noktası — çanta ve telefon önde, yankesicilere dikkat. Matthias Kilisesi içi biletli ve hafta sonu saatleri kısa; Zsolnay çatısını dışarıdan görün. Szentháromság tér'deki küçük Advent Budán pazarı Cumartesi kapalı (29 Kas Pazar açılıyor); çok üşürseniz çevredeki kafeler açık.",
+            planB: "Yağmurda Tabya'nın kemerli taş galerileri ıslanmadan aynı manzarayı izlemenizi sağlar.",
+            meta: { price: "Alt Bedava (Üst 1.700 HUF)" }
+          },
+          {
+            id: "d1-11", num: 11, time: "16:45–17:05", title: "İniş → Clark Ádám tér",
+            coords: [47.4981, 19.0405], travelMode: "walking", categories: ["transport"], pinColor: "#0369A1",
+            summary: "Szent György tér → füniküler yanındaki aydınlatmalı merdivenler (~20 dk).",
+            details: "Szent György tér'den füniküler yanındaki aydınlatmalı merdiven ve rampalardan iniş (~20 dk). ⚠️ Karanlıkta taş basamaklar ıslak/buzlu olabilir — korkuluğu tutun. Fünikülere 24s kart geçmez. 💡 Clark Ádám tér'deki küçük parkta “0 km” taşı var: Macaristan'daki yol mesafeleri buradan ölçülür.",
+            meta: { price: "Ücretsiz" }
+          },
+          {
+            id: "d1-12", num: 12, time: "17:05–17:55", title: "★ Zincirli Köprü Gece Geçişi + Peşte Rıhtımı",
+            coords: [47.4990, 19.0437], travelMode: "walking", categories: ["key", "market"], pinColor: "#B45309",
+            summary: "Işıklı aslanlar, bir yanda Parlamento, arkada Tabya; Peşte'de Dunakorzó yürüyüşü.",
+            details: "Restorasyondan sonra (Aralık 2022'den beri) köprüden özel otomobil geçmiyor; otobüs, taksi ve bisiklet geçiyor — yürüyüş rahat. 💡 Sol (kuzey) kaldırımdan yürüyün: Parlamento önünüzde solda, arkanızda ışıklı Tabya ve Matthias. Peşte ayağında Dunakorzó rıhtımında kısa yürüyüş; Retek 5 dk.",
+            planB: "Alternatif: 17:30 Bazilika ilk 3D ışık gösterisini izleyip Retek Bisztró'ya 5 dakikada yürüyebilirsiniz.",
+            meta: { price: "Ücretsiz" }
+          },
+          {
+            id: "d1-13", num: 13, time: "18:00–19:30", title: "Akşam Yemeği · Retek Bisztró (REZERVASYONLU)",
+            coords: [47.4998, 19.0505], travelMode: "walking", categories: ["food", "reserved"], pinColor: "#BE123C",
+            summary: "Nádor u. 5 (köprüden 3 dk). Retek Menü (12.100 HUF): Gulyás + Tavuk Paprikaş + Elmalı Turta/Túrógombóc.",
+            details: "16:00–18:00 kapalı, 18:00 kritik rezervasyon (geç iptal 4.000 HUF/kişi; +%15 servis). ⚠️ DİKKAT: Somlói tatlısı ROMLU (alkol), dolgulu tavuk göğsü JAMBONLU (domuz) — seçmeyin! Ördek yanındaki kırmızı lahana şaraplı olabilir. Garsona gösterin: “We don't eat pork, pork fat (lard), or alcohol. Could you confirm there is no lard or wine used in the goulash, paprikash, and red cabbage?”",
+            planB: "Retek olumsuz/doluysa domuz riski düşük & ambiyansı güzel alternatifler: 1) Byblos Restaurant (Semmelweis u. 1–3, tam helal/domuzsuz, canlı etnik müzik, ev yapımı limonata — mezede maydanozsuz isteyin), 2) Mazel Tov (Akácfa u. 47, ışıklı kış bahçesi, domuzsuz), 3) Twentysix (Király u. 26, botanik bahçe, domuz riski çok düşük), 4) Klasik Macar isterseniz VakVarjú (Paulay Ede u. 7, canlı müzik).",
+            planBCoords: [47.4949, 19.0577],
+            planBTravelMode: "walking",
+            planBLabel: "Byblos Restaurant (B Planı) Yol Tarifi",
+            meta: { address: "Nádor u. 5", phone: "+36 20 253 5596", price: "Retek Menü 12.100 HUF (+%15)" }
+          },
+          {
+            id: "d1-14", num: 14, time: "19:35–20:15", title: "★ Bazilika Advent Pazarı",
+            coords: [47.5009, 19.0540], travelMode: "walking", categories: ["key", "market"], pinColor: "#B45309",
+            summary: "20:00 3D ışık gösterisini yakalayın! Buz pisti, el işleri (23:00'e kadar açık).",
+            details: "17:30'dan itibaren yarım saatte bir cephede 3D ışık şovu; 20:00'dakini yakalayın. Büyük mutfak tezgâhlarındaki sabit fiyatlı uygun tabağı (2025'te 1.600 HUF) adıyla sorun. ⚠️ Kalabalıkta yankesici riski yüksek. Sıcak içeceklerde bardak depozitosu (pohárpénz) alınır; her içecekte “alkoholmentes?” diye sorun.",
+            meta: { price: "Giriş Ücretsiz" }
+          },
+          {
+            id: "d1-15", num: 15, time: "20:15–21:45", title: "★ Erzsébet tér → Fashion St. → Vörösmarty tér Noel Pazarı",
+            coords: [47.4966, 19.0506], travelMode: "walking", categories: ["key", "market"], pinColor: "#B45309",
+            summary: "~150 tezgâh, dev çam, canlı müzik (22:00'ye kadar). Hediyelikleri burada alın!",
+            details: "Dönme dolap (Erzsébet tér) ve ışıklı Deák Ferenc u. üzerinden dev Noel pazarına. El yapımı ürünler jüriden geçiyor; hediyelikleri burada alın. ⚠️ Kürtőskalács'ı burada almayın (yarın Molnár's); bazı tezgâhlar 100 g fiyatı yazar — tartmadan önce sorun. Dönüş: M1 Vörösmarty tér → Vörösmarty utca (5 durak, 24s kart geçerli). Yatış 22:30.",
+            planB: "Enerjiniz varsa 22:00 sonrası Szimpla Kert gece hali 12 dk yürüme (ücretsiz giriş, soft içecek var).",
+            meta: { price: "Giriş Ücretsiz" }
+          }
+        ]
+      },
+      day2: {
+        title: "2. Gün · Pazar 29 Kasım (İlk Advent)",
+        logic: "Günün Mantığı: Açılışta buharlı hamam, öğlen mahalle ve tek doğrultuda yürüyüş, Merkez Hal'de kısa mimari mola, gün batımı (15:55) Citadella'da, akşam İlk Advent mumu + rahat yemek + New York Café tatlı.",
+        lineColor: "#8E1B3A",
+        stops: [
+          {
+            id: "d2-1", num: 1, time: "07:15–07:55", title: "Kahvaltı + Wizz Check-in → M1 ile Hamam",
+            coords: [47.5043, 19.0677], travelMode: "walking", categories: ["transport"], pinColor: "#0369A1",
+            summary: "Dönüş check-in 05:00'te açıldı — hemen yapıp biniş kartlarını kaydedin!",
+            details: "07:35 Airbnb'den çıkıp 4 dk yürüyerek M1 Vörösmarty utca → Széchenyi fürdő (4 durak); ~07:50 hamam kapısındasınız. Çıkmadan çanta kontrolü: terlik, kişi başı 2 havlu, saç tokası, bone, saç havlusu, QR. 24 saatlik kartınız ~10:50'ye kadar hâlâ geçerli.",
+            meta: { address: "Airbnb · Király u. 75", price: "24s Kart Dahil" }
+          },
+          {
+            id: "d2-2", num: 2, time: "08:00–10:15", title: "★ Széchenyi Termal Hamamı (BİLET ALINDI ✓)",
+            coords: [47.51900, 19.08171], travelMode: "walking", categories: ["key", "reserved"], pinColor: "#B45309",
+            summary: "Pazar açılışı 08:00 — buhar tüten 38°C dış havuz! Kabinli €92 ödendi. ⚠️ Havlu/terlik kiralama YOK, yanınızda olsun.",
+            details: "<strong>Giriş:</strong> Bath Entrance — Állatkerti körút kapısı (metro çıkışından kuzeye 2–3 dk; metroya bakan ana cephe ve Kós Károly sétány tarafındaki Spa girişi sizin biletiniz için değil). Yol tarifi butonu doğrudan bu kapıya götürür. 07:50'de orada olun; kasa kuyruğuna girmeyin, 'priority ticket' tabelasını arayın (online bilete rağmen bileklik kuyruğu olabiliyor). <strong>Sıra:</strong> Kabinden doğrudan 38°C ve 34°C dış havuzlara — asıl deneyim burası. Kapalı havuzlar yorumlarda bulanık ve ılık; ısınmak için havuz yerine sauna/tuz odasını kullanın, son 20–25 dk'yı orada geçirin. <strong>Phoenix saunası</strong> (dış havuz tarafı) mayosuz ve kadın-erkek karışık — uzak durun; diğer saunalar mayolu. Tur havuzunda bone zorunlu, kadınlar saçını toplamalı. <strong>Havlu:</strong> askıda bırakılanlar kaybolabiliyor; renkli/tanınır olsun, ikincisini çıkış için kabinde bırakın. Duş ve saç kurutma makinesi az ve zayıf — saç havlusu işinizi görür. Pazar ~10:30'dan sonra hızla doluyor; 10:15 çıkış ideal. Saç tam kurumadan dışarı çıkmayın. (14 yaş sınırı var.)",
+            meta: { address: "Állatkerti krt. 9–11 (e-bilet girişi)", price: "Ödendi (€92 / 2 kişi)" }
+          },
+          {
+            id: "d2-3", num: 3, time: "10:30–11:05", title: "Vajdahunyad Kalesi + Buz Pisti",
+            coords: [47.5150, 19.0823], travelMode: "walking", categories: ["market"], pinColor: "#047857",
+            summary: "Hamamın hemen yanında masal kalesi ve Avrupa'nın en büyük açık buz pisti.",
+            details: "Buz pistinin sezonu 20 Kasım'da açılacaktı (hava izin verirse); kaymasanız da kıyıdan ve kale köprüsünden izlemek ücretsiz. Kale avlusu ücretsiz; avludaki kukuletalı Anonymus heykelinin kalemine dokunmanın şans getirdiğine inanılır. ⚠️ Hamamdan yeni çıktınız: saç kuru, bere takılı olsun — park açık ve rüzgârlı.",
+            meta: { price: "Ücretsiz" }
+          },
+          {
+            id: "d2-4", num: 4, time: "11:05–11:20", title: "Kahramanlar Meydanı (Hősök tere)",
+            coords: [47.5149, 19.0779], travelMode: "walking", categories: ["market"], pinColor: "#047857",
+            summary: "Milenyum Anıtı'nda fotoğraf molası.",
+            details: "Ortadaki sütunun tepesinde Cebrail, dibinde 7 Macar boy reisinin atlı heykelleri; arkadaki kolonatlarda krallar. ⚠️ Önündeki taş levha Meçhul Asker anıtı — üzerine basmayın, oturmayın. İki yanda Güzel Sanatlar Müzesi ve Műcsarnok (sanat galerisi).",
+            meta: { price: "Ücretsiz" }
+          },
+          {
+            id: "d2-5", num: 5, time: "11:20–11:45", title: "Andrássy út Boyunca Eve Yürüyüş",
+            coords: [47.5097, 19.0695], travelMode: "walking", categories: ["transport"], pinColor: "#0369A1",
+            summary: "24s kart ~10:50'de bitti — UNESCO bulvarından yürüyüp ıslak çantayı Airbnb'ye bırakın!",
+            details: "Yolun yarısında köşk cepheli Kodály körönd. 💡 Vörösmarty utca kavşağının hemen yanında (Andrássy 60) Terror Háza'nın siyah çerçeveli cephesi — dışarıdan bakmak ücretsiz. ⚠️ Islak hamam çantasını mutlaka eve bırakın; öğleden sonra hep yürüyorsunuz.",
+            meta: { price: "Ücretsiz" }
+          },
+          {
+            id: "d2-6", num: 6, time: "11:45–12:15", title: "Yahudi Mahallesi & Gozsdu Udvar",
+            coords: [47.4983, 19.0585], travelMode: "walking", categories: ["market"], pinColor: "#047857",
+            summary: "Airbnb'den Király u. boyunca Gozsdu (~12 dk) → Kazinczy sinagogu → duvar resimleri.",
+            details: "Gozsdu Udvar, Király u. ile Dob u. arasında birbirine bağlı avlulardan oluşan pasaj. Kazinczy utca'daki Ortodoks sinagog (1913, Art Nouveau) dışarıdan görülür. Duvar resimleri için Kazinczy, Dob ve Akácfa sokaklarına bakın; Pazar sabahı bölge sakin.",
+            meta: { price: "Ücretsiz" }
+          },
+          {
+            id: "d2-7", num: 7, time: "12:15–12:45", title: "Szimpla Kert Çiftçi Pazarı",
+            coords: [47.4969, 19.0633], travelMode: "walking", categories: ["market"], pinColor: "#047857",
+            summary: "Pazar 09:00–15:00: ruin bar'ı gündüz, alkolsüz ve yerel haliyle görmenin en iyi yolu.",
+            details: "Her Pazar 09:00–15:00, 30–40 üretici. ⚠️ Kolbász, szalonna, sonka ve “sertés” yazan her şey domuz; peynir, bal, reçel ve hamur işleri güvenli. Bazı tezgâhlar yalnız nakit alabilir. Bar alkol satıyor ama kahve, limonata ve taze meyve suyu da var.",
+            meta: { price: "Ücretsiz" }
+          },
+          {
+            id: "d2-8", num: 8, time: "12:45–13:25", title: "Öğle · Bors GasztroBár",
+            coords: [47.4968, 19.0630], travelMode: "walking", categories: ["food"], pinColor: "#BE123C",
+            summary: "Yaratıcı çorbalar + sıcak baget (“Igen!”). Szimpla'ya 1 dk (11:30–21:00).",
+            details: "⚠️ Birçok kaynağa göre yalnız nakit — 5–10 bin HUF yanınızda olsun. Çok küçük, çoğunlukla ayakta yenen bir yer; kapıda kuyruk normal. Bagetlerde sonka/bacon olabilir, çorbaların et suyunu da sorun: “Is there any pork or pork stock?”",
+            planB: "Alternatif: Yan kapıdaki Karaván sokak yemeği avlusu (11:30'dan itibaren açık).",
+            meta: { address: "Kazinczy u. 10", price: "~3.500 HUF/kişi" }
+          },
+          {
+            id: "d2-9", num: 9, time: "13:25–13:50", title: "Dohány Sinagogu → Ferenciek tere",
+            coords: [47.4959, 19.0606], travelMode: "walking", categories: ["market"], pinColor: "#047857",
+            summary: "Sinagogun en çarpıcı cephesi sokaktan görülüyor; Astoria → Ferenciek tere (~15 dk).",
+            details: "Avrupa'nın en büyük sinagogu (1859, 3.000 kişilik). İç ziyaret Pazar 10:00–16:00 (son giriş 15:00), Cumartesi kapalı; bilet ~9.000 HUF ve güvenlik kontrolü var — programda yalnız dış cephe. Astoria → Kossuth Lajos utca → Ferenciek tere (~15 dk).",
+            meta: { price: "Ücretsiz" }
+          },
+          {
+            id: "d2-10", num: 10, time: "13:50–14:05", title: "Molnár's Kürtőskalács",
+            coords: [47.4926, 19.0537], travelMode: "walking", categories: ["food"], pinColor: "#BE123C",
+            summary: "Váci u. 31. Pazardan almayın, aslı burası! Tarçınlı veya cevizli, sıcakken.",
+            details: "Her gün 09:00–20:00; kart ve nakit geçiyor. Hamurun kömür ateşinde pişirilişini vitrinden izleyin; tarçınlı en klasik, cevizli de iyi; içine dondurma koyduran versiyon da var. Ardından Váci utca güneyinden Fővám tér'e tek doğrultuda yürüyüş.",
+            meta: { address: "Váci u. 31", price: "~3.000 HUF" }
+          },
+          {
+            id: "d2-11", num: 11, time: "14:20–14:35", title: "Merkez Hal (10–15 dk Mimari Mola)",
+            coords: [47.4870, 19.0584], travelMode: "walking", categories: ["market"], pinColor: "#047857",
+            summary: "Pazar kısmen açık (10:00–16:00) — içeri girip demir-cam çatıyı görün, fotoğraf çekip köprüye geçin.",
+            details: "Pazar 10:00–16:00 açık ama tezgâhların çoğu kapalı, üst kattaki Fakanál lokantası da kapalı; bodrumdaki süpermarket 08:00–18:00. ⚠️ Szalámi ve kolbász (ünlü Pick dahil) neredeyse hep domuz — hediyelikte dikkat. Paprika: “édes” tatlı, “csípős” acı; alt katta fiyatlar üst katın üçte biri.",
+            planB: "Zaman sıkışırsa hiç girmeden Molnár's'tan direkt Özgürlük Köprüsü'ne yürüyebilirsiniz.",
+            meta: { price: "Ücretsiz" }
+          },
+          {
+            id: "d2-12", num: 12, time: "14:35–14:55", title: "Özgürlük Köprüsü (Yaya) + Kısa Nefes",
+            coords: [47.4858, 19.0548], travelMode: "walking", categories: ["market"], pinColor: "#047857",
+            summary: "Merkez Hal kapısından yeşil köprü 2 dk; Buda yakasına geçiş ve tepe öncesi kısa dinlenme.",
+            details: "Yeşil demir köprünün ortasından tramvay geçiyor; kaldırımda kalın. Buda ucunda Gellért Oteli ve kaplıcası (kaplıca 2028'e kadar restorasyonda) ile tepenin dibindeki Mağara Kilisesi. Tırmanıştan önce kısa bir sıcak içecek molası için vaktiniz var.",
+            meta: { price: "Ücretsiz" }
+          },
+          {
+            id: "d2-13", num: 13, time: "15:00–15:35", title: "Gellért Tepesi Yürüyüşü (~1 km)",
+            coords: [47.4841, 19.0525], travelMode: "walking", categories: ["transport"], pinColor: "#0369A1",
+            summary: "Ana plan yürüyüş: ~15–25 dk tırmanış (fotoğraflı). Zirvede 15:40'ta olun.",
+            details: "Szent Gellért tér'den Mağara Kilisesi yanından başlayan patikayla ~130 m tırmanış, 15–25 dk. ⚠️ Islak yaprak ve buzda patika kaygan — tabanı tutan ayakkabı şart; inişte aydınlatmalı ana yolu kullanın. Zirvede 15:40'ta olun.",
+            planB: "Hamam sonrası bacaklar ağırlaşırsa: 2 tek bilet (1.000 HUF) yerine tek 90 dk aktarmalı bilet (850 HUF) alıp Fővám tér → 47/49 tramvay → Móricz Zsigmond körtér → 27 otobüsü → Búsuló Juhász yapabilirsiniz.",
+            meta: { price: "Ücretsiz (B Planı 850 HUF)" }
+          },
+          {
+            id: "d2-14", num: 14, time: "15:40–16:45", title: "★★ CITADELLA — GÜN BATIMI",
+            coords: [47.4877, 19.0438], travelMode: "walking", categories: ["key", "market"], pinColor: "#B45309",
+            summary: "15:55 gün batımı, 16:00–16:30 mavi saat! Park ve teraslar ücretsiz (kışın ~08:00–22:00).",
+            details: "Mart 2026'da yenilenerek açıldı. Park, surlar ve Özgürlük Heykeli ücretsiz (kışın ~08:00–22:00); “Szabadság Bástyája” sergisi 4.900 HUF, 18:00'e kadar — çatı terası (Tetőkert 360) sergi biletiyle. ⚠️ Tepe rüzgârlı, günün en soğuk noktası: eldiven ve bere. Tüm köprüler, Parlamento ve Buda Kalesi ayaklarınızın altında ışıklanıyor.",
+            planB: "Kötü hava VEYA Advent mumu ~17:00 gibi erkense (3 Adım): 1) 15:10 Özgürlük Köprüsü'nden Szent Gellért tér'e geç → 2) 15:15 19/41 tramvayıyla Batthyány tér (~10 dk, Parlamento tam karşıda gün batımı) → 3) 16:30 M2 metrosuyla Deák (2 durak) + 5 dk yürü → 16:40 Bazilika'dasın! Tüyosu: 850 HUF'luk 90 dk bilet hem tramvayı hem M2'yi kapsar.",
+            planBCoords: [47.5063, 19.0389],
+            planBTravelMode: "transit",
+            planBLabel: "Batthyány tér (B Planı) Yol Tarifi",
+            meta: { price: "Ücretsiz" }
+          },
+          {
+            id: "d2-15", num: 15, time: "16:45–17:25", title: "İniş → Szent Gellért tér → Deák (47/49 Tramvay)",
+            coords: [47.4841, 19.0525], travelMode: "walking", categories: ["transport"], pinColor: "#0369A1",
+            summary: "Aydınlatmalı ana yoldan iniş → 47/49 tramvayıyla Deák. Tek bilet 500 HUF.",
+            details: "47/49 tramvayı Szent Gellért tér'den Deák'a direkt. ⚠️ Tramvayda Pay&GO yok: 500 HUF'luk tek bileti BudapestGO'dan önceden alıp binerken QR/NFC ile doğrulayın; kontrolörler özellikle Deák'ta. Alternatif: M4 Szent Gellért tér → Kálvin tér → M3 Deák (tek bilet metro aktarmasını kapsar).",
+            meta: { price: "500 HUF/kişi (Tek Bilet)" }
+          },
+          {
+            id: "d2-16", num: 16, time: "17:30–18:15", title: "★ Bazilika — İlk Advent Mumu",
+            coords: [47.5009, 19.0540], travelMode: "walking", categories: ["key", "market"], pinColor: "#B45309",
+            summary: "İlk Advent Pazarı! 16:00 gospel konseri + dev çelenkte ilk mum + 17:30 & 18:00 3D ışık.",
+            details: "Mum yakma saatini Cmt akşamı adventbazilika.hu/en/programs'dan kontrol edin. Bazilika içi Pazar 13:00–17:45 açık (bilet 17:15'e kadar) — dün gördüğünüz için gerek yok. ⚠️ İlk Advent akşamı pazar en kalabalık halinde: çanta önde, kaybolursanız diye bir buluşma noktası belirleyin. 17:30 ve 18:00 ışık gösterileri; son hediyelikler.",
+            planB: "Mum töreni 17:30'dan önceyse ve sizin için önemliyse Citadella yerine yukarıdaki Batthyány tér 3 adımlı planını uygulayın (16:40'ta Bazilika'da olursunuz).",
+            meta: { price: "Ücretsiz" }
+          },
+          {
+            id: "d2-17", num: 17, time: "18:15–19:45", title: "Akşam Yemeği · Belli di Mamma (Esnek / Rezervasyonsuz)",
+            coords: [47.4996, 19.0661], travelMode: "walking", categories: ["food"], pinColor: "#BE123C",
+            summary: "Akácfa u. 45 (NY Café'ye 3–4 dk). Ortaya Napoli pizzası; NY Café uzunsa cannoli & fıstıklı tiramisu burada!",
+            details: "Pazar 12:00–23:00, rezervasyonsuz Napoli pizzacısı. ⚠️ Domuz: prosciutto, salame, 'nduja, pancetta; makarnada carbonara ve amatriciana guanciale (domuz yanağı) demek. Margherita, funghi, tonno güvenli. Tiramisu ve cannoli kabuğunda marsala/likör olabilir — “Is there alcohol in it?” diye sorun. 💡 NY Café 3–4 dk: biriniz kapıdaki sıraya baksın; 30 dk'dan uzunsa tatlıyı burada söyleyin.",
+            planB: "Kapıda yer yoksa veya canınız makarna çekerse yol üstündeki Gozsdu Udvar'da 2 Spaghi (Pazar 11:00–23:00, rezervasyonsuz taze makarna) ya da bölgedeki başka bir sıcak durak.",
+            planBCoords: [47.4977, 19.0588],
+            planBTravelMode: "walking",
+            planBLabel: "2 Spaghi (B Planı) Yol Tarifi",
+            meta: { address: "Akácfa u. 45 (VII. Bölge)", phone: "+36 1 951 3969", price: "~5.000–7.000 HUF/kişi" }
+          },
+          {
+            id: "d2-18", num: 18, time: "19:45–21:15", title: "★ New York Café — Tatlı & Kahve (Kapıda Sıra)",
+            coords: [47.4986, 19.0704], travelMode: "walking", categories: ["key", "food"], pinColor: "#B45309",
+            summary: "Kapıda sırayla alıyor (Paz 01:00'e kadar açık). ⏱️ Sıra 30 dk'yı geçerse beklemeyin → Belli di Mamma'da tatlı!",
+            details: "Altın varaklı saray salonu ve canlı piyano; herkesin sipariş vermesi şart (ikiniz ~15–20K HUF, servis dahil, bahşiş gerekmez). ⚠️ Bazı pastalarda rom/likör var — “alkoholmentes?” diye sorun; sıcak çikolata güvenli. ⏱️ 30 DAKİKA SINIRI: İlk Advent akşamı sıra uzun olabilir; 30 dk'yı geçerse soğukta beklemeyin. 🪑 1. tercih üst kat galeri/balkon, 2. tercih ana salon; yan odaları kabul etmeyin: “We'd love to sit in the Main Hall or on the Gallery/Balcony — we don't mind waiting 10–15 minutes more.”",
+            planB: "Sıra 30 dk'yı geçerse (veya yan oda teklif edilirse): 3–4 dk gerideki Belli di Mamma'da çok övülen cannoli ve fıstıklı tiramisuyu yiyin! (En pratik yol: yemekte hesabı istemeden birinizin kapı sırasına hızlıca bakması; sonradan dönüp masa dolu bulursanız tatlıları paket yaptırıp 8 dk yürüyüşle eve geçebilirsiniz.)",
+            planBCoords: [47.4996, 19.0661],
+            planBTravelMode: "walking",
+            planBLabel: "Belli di Mamma (Tatlı Yedeği) Yol Tarifi",
+            meta: { address: "Erzsébet krt. 9–11", price: "7.000–10.000 HUF/kişi" }
+          },
+          {
+            id: "d2-19", num: 19, time: "21:15–21:45", title: "Eve Yürüyüş · Valiz · Uyku",
+            coords: [47.5043, 19.0677], travelMode: "walking", categories: ["transport"], pinColor: "#0369A1",
+            summary: "~8 dk yürüme. Valizi hazırla, 02:30–03:10 arası 100E saatlerini not et, dinlen!",
+            details: "~8 dk yürüme. İki alarm kurun (01:50 ve 02:00); biniş kartları telefonda + ekran görüntüsü. Telefonlar ve powerbank şarjda; ıslak mayo/havlu ayrı poşette. BudapestGO'da 02:30–03:10 arası 100E kalkışlarını not edip Bolt'u kontrol edin.",
+            meta: { address: "Airbnb · Király u. 75" }
+          }
+        ]
+      }
+    };
+
+    /* =========================================================================
+       4. KONTROL LİSTESİ VERİLERİ (BÖLÜM 4 & 10)
+       ========================================================================= */
+    const CHECKLIST_STORAGE_KEY = "budapeste_v51_checklist_v2";
+
+    const CHECKLIST_GROUPS = [
+      {
+        id: "pre",
+        title: "A. Yola Çıkmadan Yapılacaklar",
+        icon: "📋",
+        items: [
+          { id: "pre-1", text: "Széchenyi bileti alındı — 29.11.2026, 2 kişi, kabinli, €92 — QR mailde değil: maildeki “Download ticket” ile PDF bileti indirip ikinizin telefonuna da kaydedin", defaultChecked: true, badge: "ÖDENDİ" },
+          { id: "pre-2", html: 'Retek Bisztró mail teyidi &amp; rezervasyon — Cmt 28 Kas 18:00 (<a href="tel:+36202535596" class="underline font-bold text-mulled-600">+36 20 253 5596</a>; olumsuz/doluysa B Planı: Byblos veya Mazel Tov)', badge: "KRİTİK" },
+          { id: "pre-5", text: "Airbnb ev sahibine sor: Cmt 14:00 giriş/anahtar teslimi, hamam için havlu (Széchenyi'de kiralama yok!), Pzt 02:15 anahtar bırakma" },
+          { id: "pre-6", text: "Wizz Air bagaj kararı (ücretsiz 40×30×20 cm, 10 kg; sığmazsa Priority online al)" },
+          { id: "pre-7", text: "Wizz online check-in: Gidiş Cuma 09:55 / Dönüş Pazar 05:00 (havalimanında ~€40!)", badge: "KRİTİK" },
+          { id: "pre-8", text: "Belgeler: Pasaport + Schengen, uçuş/hamam/rezervasyon onaylarının ekran görüntüleri" },
+          { id: "pre-9", text: "Uygulamalar: BudapestGO (İstanbul'da SMS kur), Bolt (kart tanımlı), Google Maps çevrimdışı Budapeşte haritası" },
+          { id: "pre-10", text: "eSIM / yurt dışı paketi & yurt dışına açık kredi kartı" }
+        ]
+      },
+      {
+        id: "spa",
+        title: "B. Hamam Çantası (40×30×20 cm)",
+        icon: "♨️",
+        items: [
+          { id: "spa-1", text: "Mayo × 2 (içeride ~6.000 HUF)" },
+          { id: "spa-2", text: "İnce/katlanır terlik × 2 — içeride zorunlu; kiralama yok, satış 12–15 € (en kritik kalem!)", badge: "KRİTİK" },
+          { id: "spa-3b", text: "Havlu: kişi başı 2 ince mikrofiber (biri havuzlar arası, biri çıkış) — Széchenyi'de standart biletle kiralama YOK, satış 20–30 €. Airbnb izin vermezse İstanbul'dan alın; renkli/tanınır olsun", badge: "KRİTİK" },
+          { id: "spa-4", text: "Bere (3°C açık havuzda başınız açıkta kalıyor)" },
+          { id: "spa-5", text: "Islak eşya poşeti" },
+          { id: "spa-6", text: "Su geçirmez telefon kılıfı" },
+          { id: "spa-7", text: "Temiz iç çamaşırı" },
+          { id: "spa-8", text: "Mini şampuan / duş jeli (≤100 ml, uçak sıvı kuralı)" },
+          { id: "spa-9b", text: "Tarak + mikrofiber saç havlusu (içerideki kurutma makineleri az ve zayıf)" },
+          { id: "spa-11", text: "Saç tokası (kadınların saçı toplu olmalı) + bone (yalnızca tur havuzuna girecekseniz)" },
+          { id: "spa-10", text: "Boş su şişesi" }
+        ]
+      },
+      {
+        id: "gen",
+        title: "C. Genel Kış & Uçuş Çantası",
+        icon: "🧥",
+        items: [
+          { id: "gen-1", text: "En kalın mont, bot ve atkı üstünüzde uçun (çanta hacmini kurtarır)" },
+          { id: "gen-2", text: "Termal içlik" },
+          { id: "gen-3", text: "Kalın çorap (2–3 çift)" },
+          { id: "gen-4", text: "Eldiven & bere" },
+          { id: "gen-5", text: "Su geçirmez, kırılmış rahat yürüyüş ayakkabısı" },
+          { id: "gen-6", text: "Powerbank (el bagajında; priz adaptörü gerekmez — C/F tipi 230V)", badge: "KRİTİK" },
+          { id: "gen-7", text: "Küçük katlanır alışveriş çantası (hediyelikler için)" },
+          { id: "gen-8", text: "Kulak tıkacı (Airbnb zemin kat & Cmt gecesi Király u. gürültüsü)" },
+          { id: "gen-9", text: "Kişisel ilaçlar" }
+        ]
+      },
+      {
+        id: "pay",
+        title: "D. Para & Bilet",
+        icon: "💳",
+        items: [
+          { id: "pay-1", text: "İkiniz de BudapestGO'yu kurun; herkes kendi biletini kendi telefonunda tutsun" },
+          { id: "pay-2", text: "Pazar 47/49 tramvayı için kişi başı 1 tek bilet (500 HUF) önceden alın — 1 yıl geçerli, binerken QR/NFC okutulur", badge: "KRİTİK" },
+          { id: "pay-4", text: "Cuma akşamına kadar Revolut'ta HUF'a çevir (hafta sonu %0,5–1 ek ücret)" },
+          { id: "pay-5", text: "Nakit gerekirse 5.000–10.000 HUF: Türk banka kartıyla banka ATM'sinden (OTP, K&H, Erste) — Euronet değil; para birimi sorulursa HUF" }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       5. DURUM DEĞİŞKENLERİ
+       ========================================================================= */
+    let currentTab = "rota";
+    let currentDay = "day1";
+    let currentCategory = "all";
+    let activeStopId = null;
+    let activeTileKey = "esri";
+    let mapInstance = null;
+    let currentTileLayer = null;
+    let markersLayer = null;
+    let routePolyline = null;
+    let markerMap = {};
+    let budgetPeople = 2;
+    let checklistState = {};
+    let openChecklistGroups = { pre: true, spa: false, gen: false, pay: false };
+
+    /* =========================================================================
+       6. ÜST UÇUŞ ÇEKMECESİ VE SEKME YÖNETİMİ
+       ========================================================================= */
+    function toggleFlightDrawer() {
+      const drawer = document.getElementById("flight-drawer");
+      const btn = document.getElementById("flight-drawer-btn");
+      const chevron = document.getElementById("flight-drawer-chevron");
+      const isHidden = drawer.classList.contains("hidden");
+      drawer.classList.toggle("hidden", !isHidden);
+      btn.setAttribute("aria-expanded", String(isHidden));
+      chevron.classList.toggle("rotate-180", isHidden);
+    }
+
+    function toggleSection(key, forceOpen = null) {
+      const body = document.getElementById(`${key}-body`);
+      const btn = document.getElementById(`${key}-toggle-btn`);
+      const chevron = document.getElementById(`${key}-chevron`);
+      if (!body) return;
+      const shouldOpen = forceOpen !== null ? Boolean(forceOpen) : body.classList.contains("hidden");
+      body.classList.toggle("hidden", !shouldOpen);
+      if (btn) btn.setAttribute("aria-expanded", String(shouldOpen));
+      if (chevron) chevron.classList.toggle("rotate-180", shouldOpen);
+      if (key === "weather") {
+        const lbl = document.getElementById("weather-toggle-label");
+        if (lbl) lbl.textContent = shouldOpen ? "Gizle" : "Detay";
+      }
+    }
+
+    function toggleMapCard(forceOpen = null) {
+      const body = document.getElementById("map-body");
+      const btn = document.getElementById("map-toggle-btn");
+      const chevron = document.getElementById("map-chevron");
+      const lbl = document.getElementById("map-toggle-label");
+      if (!body) return;
+      const shouldOpen = forceOpen !== null ? Boolean(forceOpen) : body.classList.contains("hidden");
+      body.classList.toggle("hidden", !shouldOpen);
+      if (btn) btn.setAttribute("aria-expanded", String(shouldOpen));
+      if (chevron) chevron.classList.toggle("rotate-180", shouldOpen);
+      if (lbl) lbl.textContent = shouldOpen ? "Haritayı Küçült" : "Haritayı Göster";
+      if (shouldOpen && mapInstance) {
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            try { mapInstance.invalidateSize(true); } catch (e) {}
+          }, 120);
+        });
+      }
+    }
+
+    function switchTab(tabId) {
+      currentTab = tabId;
+
+      document.querySelectorAll(".tab-panel").forEach(el => {
+        el.classList.toggle("hidden", el.id !== `tab-${tabId}`);
+      });
+
+      document.querySelectorAll(".main-tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = active
+          ? "main-tab-btn min-h-[44px] shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 cursor-pointer bg-midnight-900 text-gold-300 shadow"
+          : "main-tab-btn min-h-[44px] shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer bg-cream-100 text-slate-700 hover:bg-cream-200 border border-cream-300";
+      });
+
+      if (tabId === "rota" && mapInstance) {
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            try { mapInstance.invalidateSize(true); } catch (e) {}
+          }, 120);
+        });
+      }
+    }
+
+    /* =========================================================================
+       7. LEAFLET HARİTA (API ANAHTARSIZ: ESRI VARSAYILAN + OPENSTREETMAP TOGGLE)
+       ========================================================================= */
+    const TILE_SOURCES = {
+      esri: {
+        url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+        options: {
+          maxZoom: 19,
+          attribution: "Tiles &copy; Esri"
+        }
+      },
+      osm: {
+        url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        options: {
+          maxZoom: 19,
+          attribution: "&copy; OpenStreetMap contributors"
+        }
+      }
+    };
+
+    function updateTileToggleUI() {
+      const esriBtn = document.getElementById("tile-esri-btn");
+      const osmBtn = document.getElementById("tile-osm-btn");
+      if (!esriBtn || !osmBtn) return;
+
+      esriBtn.className = activeTileKey === "esri"
+        ? "min-h-[36px] px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition cursor-pointer bg-midnight-900 text-gold-300 shadow-sm"
+        : "min-h-[36px] px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer text-slate-600 hover:bg-slate-100";
+
+      osmBtn.className = activeTileKey === "osm"
+        ? "min-h-[36px] px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition cursor-pointer bg-midnight-900 text-gold-300 shadow-sm"
+        : "min-h-[36px] px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer text-slate-600 hover:bg-slate-100";
+    }
+
+    function switchMapLayer(layerKey) {
+      if (!TILE_SOURCES[layerKey]) return;
+      activeTileKey = layerKey;
+      updateTileToggleUI();
+
+      if (!mapInstance) return;
+      try {
+        if (currentTileLayer) {
+          mapInstance.removeLayer(currentTileLayer);
+        }
+        const cfg = TILE_SOURCES[layerKey];
+        currentTileLayer = L.tileLayer(cfg.url, cfg.options).addTo(mapInstance);
+      } catch (e) {
+        console.warn("Harita katmanı geçiş hatası:", e);
+      }
+    }
+
+    function initMap() {
+      const mapEl = document.getElementById("budapest-map");
+      const fallbackEl = document.getElementById("map-fallback");
+
+      try {
+        if (typeof L === "undefined") {
+          throw new Error("Leaflet yüklenemedi.");
+        }
+        fallbackEl.classList.add("hidden");
+
+        if (mapInstance) {
+          mapInstance.remove();
+          mapInstance = null;
+        }
+
+        mapInstance = L.map(mapEl, {
+          center: [47.4985, 19.0545],
+          zoom: 14,
+          scrollWheelZoom: true,
+          zoomControl: true
+        });
+
+        switchMapLayer(activeTileKey);
+        markersLayer = L.layerGroup().addTo(mapInstance);
+        renderRouteOnMap(true);
+      } catch (err) {
+        console.error("Harita başlatma hatası:", err);
+        fallbackEl.classList.remove("hidden");
+      }
+    }
+
+    function getFilteredStops() {
+      const dayObj = ITINERARY_DATA[currentDay];
+      if (!dayObj) return [];
+      if (currentCategory === "all") return dayObj.stops;
+      return dayObj.stops.filter(s => s.categories.includes(currentCategory));
+    }
+
+    function renderRouteOnMap(fitBoundsNow = true) {
+      if (!mapInstance || !markersLayer) return;
+
+      markersLayer.clearLayers();
+      if (routePolyline) {
+        mapInstance.removeLayer(routePolyline);
+        routePolyline = null;
+      }
+      markerMap = {};
+
+      const dayObj = ITINERARY_DATA[currentDay];
+      const stops = getFilteredStops();
+
+      // Sıralı durakları bağlayan çizgi
+      // 1. Gün durak 1 (Havalimanı) şehirden uzak olduğu için fitBounds'u tüm şehir duraklarına göre yapıp çizgiyi yine tam çizeriz
+      const allCoords = dayObj.stops.map(s => s.coords);
+      routePolyline = L.polyline(allCoords, {
+        color: dayObj.lineColor,
+        weight: 4,
+        opacity: 0.85
+      }).addTo(mapInstance);
+
+      const cityBoundsCoords = [];
+      const allBoundsCoords = [];
+
+      stops.forEach(stop => {
+        allBoundsCoords.push(stop.coords);
+        // Havalimanı (47.4385) şehir merkezi görünümünü aşırı küçültmesin diye ayrı takip et
+        if (stop.id !== "d1-1") {
+          cityBoundsCoords.push(stop.coords);
+        }
+
+        const isActive = activeStopId === stop.id;
+        const customIcon = L.divIcon({
+          className: "bp-leaflet-icon",
+          html: `<div class="bp-pin ${isActive ? "bp-pin-active" : ""}" style="background-color:${stop.pinColor};">${stop.num}</div>`,
+          iconSize: [32, 32],
+          iconAnchor: [16, 16],
+          popupAnchor: [0, -18]
+        });
+
+        const marker = L.marker(stop.coords, { icon: customIcon, zIndexOffset: isActive ? 1000 : (stop.categories.includes("transport") ? 0 : 400) }).addTo(markersLayer);
+        const mapsUrl = buildMapsUrl(stop.coords, stop.travelMode || "walking");
+
+        const popupHtml = `
+          <div style="min-width: 225px; max-width: 265px; font-family: 'Inter', sans-serif;">
+            <div style="font-size: 11px; font-weight: 800; color: #A6741D; margin-bottom: 2px;">
+              #${stop.num} · ${stop.time}
+            </div>
+            <div style="font-size: 13.5px; font-weight: 800; color: #0B1221; line-height: 1.3; margin-bottom: 5px;">
+              ${stop.title}
+            </div>
+            <div style="font-size: 11.5px; color: #334155; line-height: 1.45; margin-bottom: 10px;">
+              ${stop.summary}
+            </div>
+            <a
+              href="${mapsUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:8px 12px; border-radius:10px; background:#121D33; color:#F5D68B; font-size:12px; font-weight:800; text-decoration:none; box-shadow:0 2px 6px rgba(0,0,0,0.2);"
+            >
+              <span>🧭</span>
+              <span>Haritada Yol Tarifi Al</span>
+            </a>
+          </div>
+        `;
+
+        marker.bindPopup(popupHtml);
+        marker.on("click", () => {
+          selectStop(stop.id, false);
+        });
+
+        markerMap[stop.id] = marker;
+      });
+
+      if (fitBoundsNow) {
+        const targetCoords = cityBoundsCoords.length >= 2 ? cityBoundsCoords : allBoundsCoords;
+        if (targetCoords.length > 0) {
+          try {
+            mapInstance.fitBounds(L.latLngBounds(targetCoords), { padding: [36, 36], maxZoom: 15 });
+          } catch (e) {}
+        }
+      }
+    }
+
+    /* =========================================================================
+       8. ZAMAN ÇİZELGESİ KARTLARI (HER KARTTA "HARİTADA YOL TARİFİ AL" BUTONU)
+       ========================================================================= */
+    function getCategoryBadgesHtml(categories) {
+      const badges = {
+        key: { label: "★★ Kilit An", cls: "bg-amber-100 text-amber-900 border-amber-300" },
+        food: { label: "🍽️ Yemek", cls: "bg-rose-100 text-rose-900 border-rose-200" },
+        market: { label: "🎄 Gezi/Pazar", cls: "bg-emerald-100 text-emerald-900 border-emerald-200" },
+        transport: { label: "🚇 Ulaşım", cls: "bg-sky-100 text-sky-900 border-sky-200" },
+        reserved: { label: "📌 Rezervasyonlu", cls: "bg-purple-100 text-purple-900 border-purple-200" }
+      };
+      return categories.map(c => {
+        const b = badges[c];
+        return b ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${b.cls}">${b.label}</span>` : "";
+      }).join("");
+    }
+
+    function renderDayAndTimeline() {
+      const dayObj = ITINERARY_DATA[currentDay];
+      const stops = getFilteredStops();
+
+      document.querySelectorAll(".day-btn").forEach(btn => {
+        const active = btn.dataset.day === currentDay;
+        btn.className = active
+          ? "day-btn min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-midnight-900 text-gold-300 shadow"
+          : "day-btn min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-cream-100 text-slate-700 hover:bg-cream-200 border border-cream-300";
+      });
+
+      document.querySelectorAll(".cat-chip").forEach(chip => {
+        const active = chip.dataset.cat === currentCategory;
+        chip.className = active
+          ? "cat-chip min-h-[36px] shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold transition cursor-pointer bg-gold-500 text-midnight-950 shadow-sm"
+          : "cat-chip min-h-[36px] shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-cream-100 text-slate-700 hover:bg-cream-200 border border-cream-300";
+      });
+
+      const filterBadge = document.getElementById("active-filter-badge");
+      if (filterBadge) {
+        const catNames = { key: "Kilit", food: "Yemek", market: "Gezi", transport: "Ulaşım", reserved: "Rezervasyon" };
+        if (currentCategory !== "all" && catNames[currentCategory]) {
+          filterBadge.textContent = catNames[currentCategory];
+          filterBadge.classList.remove("hidden");
+        } else {
+          filterBadge.classList.add("hidden");
+        }
+      }
+
+      document.getElementById("day-logic-banner").textContent = dayObj.logic;
+      document.getElementById("map-header-title").textContent = dayObj.title;
+      document.getElementById("stop-counter").textContent = `${stops.length} Durak`;
+
+      const container = document.getElementById("timeline-container");
+      if (stops.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white border border-cream-300 rounded-2xl p-6 text-center text-sm text-slate-600">
+            Bu filtrede durak bulunamadı. "Tümü" seçeneğine dokunun.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = stops.map(stop => {
+        const isActive = activeStopId === stop.id;
+        const isKey = stop.categories.includes("key");
+        const mapsUrl = buildMapsUrl(stop.coords, stop.travelMode || "walking");
+        const modeHint = stop.travelMode === "transit" ? "Toplu Taşıma" : "Yürüyerek";
+
+        return `
+          <article
+            id="card-${stop.id}"
+            onclick="selectStop('${stop.id}', true)"
+            class="rounded-2xl border-2 transition-all cursor-pointer overflow-hidden shadow-sm ${
+              isActive
+                ? "bg-white border-gold-500 ring-2 ring-gold-400/40 shadow-md"
+                : isKey
+                  ? "bg-cream-50 border-gold-400/80 hover:border-gold-500"
+                  : "bg-white border-cream-300 hover:border-gold-400"
+            }"
+          >
+            <div class="p-3.5 sm:p-4 space-y-2.5">
+              <!-- Üst Başlık Satırı -->
+              <div class="flex items-start gap-3">
+                <div
+                  class="w-8 h-8 rounded-full shrink-0 flex items-center justify-center font-extrabold text-xs text-white border-2 border-white shadow"
+                  style="background-color:${stop.pinColor};"
+                >
+                  ${stop.num}
+                </div>
+
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="text-xs font-extrabold text-mulled-600 font-mono">${stop.time}</span>
+                    ${getCategoryBadgesHtml(stop.categories)}
+                  </div>
+                  <h3 class="font-bold text-sm sm:text-base text-midnight-950 leading-snug">
+                    ${stop.title}
+                  </h3>
+                  <p class="text-xs text-slate-700 mt-1 leading-relaxed">
+                    ${stop.summary}
+                  </p>
+                </div>
+
+                <div class="text-slate-400 shrink-0 mt-1 transition-transform ${isActive ? "rotate-180 text-gold-600" : ""}">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Genişletilmiş Detaylar -->
+              <div class="${isActive ? "block" : "hidden"} pt-2.5 border-t border-cream-200 space-y-2.5 text-xs">
+                <p class="text-slate-800 leading-relaxed">${stop.details}</p>
+
+                ${stop.meta ? `
+                  <div class="flex flex-wrap gap-1.5">
+                    ${stop.meta.address ? `<span class="px-2.5 py-1 rounded-lg bg-cream-100 border border-cream-300 text-slate-800 font-semibold">📍 ${stop.meta.address}</span>` : ""}
+                    ${stop.meta.price ? `<span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 font-bold">💳 ${stop.meta.price}</span>` : ""}
+                    ${stop.meta.phone ? `<a href="tel:${stop.meta.phone.replace(/\s+/g, '')}" onclick="event.stopPropagation()" class="min-h-[34px] inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-100 border border-emerald-300 text-emerald-900 font-extrabold">📞 ${stop.meta.phone}</a>` : ""}
+                  </div>
+                ` : ""}
+
+                ${stop.planB ? `
+                  <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-950 leading-relaxed space-y-2">
+                    <div><strong>🔄 B Planı:</strong> ${stop.planB}</div>
+                    ${stop.planBCoords ? `
+                      <a
+                        href="${buildMapsUrl(stop.planBCoords, stop.planBTravelMode || 'transit')}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onclick="event.stopPropagation()"
+                        class="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-600 text-white font-bold text-xs"
+                      >
+                        <span>🧭</span><span>${stop.planBLabel || "B Planı Yol Tarifi"}</span>
+                      </a>
+                    ` : ""}
+                  </div>
+                ` : ""}
+              </div>
+
+              <!-- Her Kartta Her Zaman Erişilebilir "Haritada Yol Tarifi Al" Butonu -->
+              <div class="pt-1 flex items-center gap-2">
+                <a
+                  href="${mapsUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onclick="event.stopPropagation()"
+                  class="min-h-[44px] flex-1 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-midnight-900 hover:bg-midnight-800 active:scale-[0.99] text-gold-300 font-extrabold text-xs shadow-sm transition"
+                >
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z" />
+                    <circle cx="12" cy="11" r="2.2" />
+                  </svg>
+                  <span>Haritada Yol Tarifi Al</span>
+                  <span class="text-[10px] font-semibold text-slate-300">(${modeHint})</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function selectStop(stopId, fromList = true) {
+      if (fromList && activeStopId === stopId) {
+        activeStopId = null;
+        renderDayAndTimeline();
+        renderRouteOnMap(false);
+        return;
+      }
+
+      activeStopId = stopId;
+      renderDayAndTimeline();
+      renderRouteOnMap(false);
+
+      const stop = ITINERARY_DATA[currentDay].stops.find(s => s.id === stopId);
+      if (!stop) return;
+
+      if (mapInstance && markerMap[stopId]) {
+        mapInstance.setView(stop.coords, Math.max(mapInstance.getZoom(), 15), { animate: true });
+        markerMap[stopId].openPopup();
+      }
+
+      if (!fromList) {
+        const cardEl = document.getElementById(`card-${stopId}`);
+        if (cardEl) {
+          cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    }
+
+    /* =========================================================================
+       9. DÖNÜŞ A/B/C ETKİLEŞİMLERİ
+       ========================================================================= */
+    function selectReturnLeg1(plan) {
+      const btnA = document.getElementById("return-plan-a");
+      const btnB = document.getElementById("return-plan-b");
+      const summary = document.getElementById("return-leg1-summary");
+
+      if (plan === "A") {
+        btnA.className = "text-left p-4 rounded-2xl border-2 transition cursor-pointer bg-emerald-50/70 border-emerald-500 shadow-sm";
+        btnB.className = "text-left p-4 rounded-2xl border-2 transition cursor-pointer bg-cream-50 border-cream-300 hover:border-gold-400";
+        summary.className = "mt-3.5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs sm:text-sm text-emerald-950 font-semibold";
+        summary.innerHTML = "✅ <strong>Aktif Seçim (Plan A):</strong> 02:15 evden çıkış → Aydınlık Andrássy út yürüyüşü (~20 dk) → 02:35 Deák 100E durağındasınız. Ekstra maliyet: 0 HUF.";
+      } else {
+        btnB.className = "text-left p-4 rounded-2xl border-2 transition cursor-pointer bg-amber-50 border-gold-500 shadow-sm";
+        btnA.className = "text-left p-4 rounded-2xl border-2 transition cursor-pointer bg-cream-50 border-cream-300 hover:border-emerald-400";
+        summary.className = "mt-3.5 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950 font-semibold";
+        summary.innerHTML = "🚕 <strong>Aktif Seçim (Plan B):</strong> 02:20 ev önünden Bolt (~5 dk, 2.000–2.500 HUF) → 02:25–02:30 doğrudan Deák 100E durağı. Yağmur/soğukta sıfır zahmet.";
+      }
+    }
+
+    function selectReturnLeg2(mode) {
+      const btn100 = document.getElementById("sim-100e-btn");
+      const btnTaxi = document.getElementById("sim-taxi-btn");
+      const card100 = document.getElementById("card-100e");
+      const cardC = document.getElementById("card-plan-c");
+
+      if (mode === "100E") {
+        btn100.className = "min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer bg-midnight-900 text-gold-300 shadow-sm";
+        btnTaxi.className = "min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-600";
+        card100.className = "p-4 rounded-2xl border-2 border-gold-500 bg-amber-50/70 transition shadow-sm";
+        cardC.className = "p-4 rounded-2xl border-2 border-cream-300 bg-cream-50 opacity-80 transition";
+      } else {
+        btnTaxi.className = "min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer bg-mulled-600 text-white shadow-sm";
+        btn100.className = "min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-600";
+        cardC.className = "p-4 rounded-2xl border-2 border-mulled-600 bg-rose-50 transition shadow-sm";
+        card100.className = "p-4 rounded-2xl border-2 border-cream-300 bg-cream-50 opacity-80 transition";
+      }
+    }
+
+    /* =========================================================================
+       10. HAZIRLIK & ÇANTA KONTROL LİSTESİ (GÜVENLİ DEPOLAMA)
+       ========================================================================= */
+    function loadChecklistState() {
+      const defaults = {};
+      CHECKLIST_GROUPS.forEach(g => {
+        g.items.forEach(item => {
+          defaults[item.id] = Boolean(item.defaultChecked);
+        });
+      });
+
+      const saved = safeStorageGet(CHECKLIST_STORAGE_KEY);
+      if (saved) {
+        try {
+          checklistState = { ...defaults, ...JSON.parse(saved) };
+          return;
+        } catch (e) {}
+      }
+      checklistState = defaults;
+    }
+
+    function saveChecklistState() {
+      safeStorageSet(CHECKLIST_STORAGE_KEY, JSON.stringify(checklistState));
+    }
+
+    function toggleChecklistItem(itemId) {
+      checklistState[itemId] = !checklistState[itemId];
+      saveChecklistState();
+      renderChecklist();
+    }
+
+    function toggleChecklistGroup(groupId) {
+      openChecklistGroups[groupId] = !openChecklistGroups[groupId];
+      renderChecklist();
+    }
+
+    function toggleAllChecklistGroups() {
+      const anyClosed = CHECKLIST_GROUPS.some(g => !openChecklistGroups[g.id]);
+      CHECKLIST_GROUPS.forEach(g => { openChecklistGroups[g.id] = anyClosed; });
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById("checklist-groups-container");
+      let total = 0;
+      let done = 0;
+
+      container.innerHTML = CHECKLIST_GROUPS.map(group => {
+        const groupDone = group.items.filter(i => checklistState[i.id]).length;
+        const isOpen = Boolean(openChecklistGroups[group.id]);
+        const isComplete = groupDone === group.items.length;
+        total += group.items.length;
+        done += groupDone;
+
+        return `
+          <div class="bg-white border border-cream-300 rounded-2xl shadow-sm overflow-hidden self-start">
+            <button
+              type="button"
+              onclick="toggleChecklistGroup('${group.id}')"
+              aria-expanded="${isOpen}"
+              class="w-full min-h-[54px] px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-cream-50 transition cursor-pointer"
+            >
+              <h3 class="font-serif text-sm sm:text-base font-bold text-midnight-950 flex items-center gap-2 min-w-0">
+                <span class="shrink-0">${group.icon}</span><span class="truncate">${group.title}</span>
+              </h3>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="px-2 py-0.5 rounded-full font-extrabold text-xs ${isComplete ? "bg-emerald-100 text-emerald-800" : "bg-cream-200 text-midnight-900"}">${groupDone}/${group.items.length}</span>
+                <svg class="w-4 h-4 text-slate-500 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </button>
+            <div class="${isOpen ? "block" : "hidden"} p-3.5 pt-2.5 border-t border-cream-200 space-y-2">
+              ${group.items.map(item => {
+                const checked = Boolean(checklistState[item.id]);
+                const badgeHtml = item.badge
+                  ? `<span class="inline-block mr-1.5 px-1.5 py-0.5 rounded text-[10px] font-extrabold ${item.badge === "ÖDENDİ" ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">${item.badge}</span>`
+                  : "";
+                const labelContent = item.html || item.text;
+
+                return `
+                  <label class="min-h-[44px] flex items-start gap-3 p-2.5 rounded-xl border transition cursor-pointer ${
+                    checked
+                      ? "bg-emerald-50/70 border-emerald-200"
+                      : "bg-cream-50 border-cream-300 hover:border-gold-400"
+                  }">
+                    <input
+                      type="checkbox"
+                      ${checked ? "checked" : ""}
+                      onchange="toggleChecklistItem('${item.id}')"
+                      class="mt-0.5 w-5 h-5 rounded accent-emerald-700 shrink-0 cursor-pointer"
+                    />
+                    <span class="text-xs leading-relaxed ${checked ? "line-through text-slate-500" : "text-slate-800"}">
+                      ${badgeHtml}${labelContent}
+                    </span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById("checklist-percent-text").textContent = `${pct}%`;
+      document.getElementById("checklist-progress-bar").style.width = `${pct}%`;
+      document.getElementById("checklist-count-text").textContent = `${done} / ${total} madde tamamlandı.`;
+      document.getElementById("tab-check-badge").textContent = `${pct}%`;
+
+      const toggleAllBtn = document.getElementById("checklist-toggle-all-btn");
+      if (toggleAllBtn) {
+        const anyClosed = CHECKLIST_GROUPS.some(g => !openChecklistGroups[g.id]);
+        toggleAllBtn.textContent = anyClosed ? "Tümünü Aç" : "Tümünü Kapat";
+      }
+    }
+
+    function openResetModal() {
+      document.getElementById("reset-modal").classList.remove("hidden");
+    }
+    function closeResetModal() {
+      document.getElementById("reset-modal").classList.add("hidden");
+    }
+    function confirmResetChecklist() {
+      safeStorageRemove(CHECKLIST_STORAGE_KEY);
+      loadChecklistState();
+      renderChecklist();
+      closeResetModal();
+    }
+
+    /* =========================================================================
+       11. BÜTÇE HESAPLAYICI & HUF ↔ EUR ÇEVİRİCİ
+       ========================================================================= */
+    const HUF_TO_EUR = 2.6 / 1000;
+
+    function formatHuf(val) {
+      return Math.round(val).toLocaleString("tr-TR") + " HUF";
+    }
+
+    function setBudgetPeople(count) {
+      budgetPeople = count;
+      document.getElementById("budget-1p-btn").className = count === 1
+        ? "min-h-[40px] px-4 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer bg-midnight-900 text-gold-300 shadow-sm"
+        : "min-h-[40px] px-4 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-600";
+      document.getElementById("budget-2p-btn").className = count === 2
+        ? "min-h-[40px] px-4 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer bg-midnight-900 text-gold-300 shadow-sm"
+        : "min-h-[40px] px-4 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-600";
+      updateBudget();
+    }
+
+    function updateBudget() {
+      const p = budgetPeople;
+      const retek = Number(document.getElementById("slider-retek").value);
+      const szerecsen = Number(document.getElementById("slider-szerecsen").value);
+      const nycafe = Number(document.getElementById("slider-nycafe").value);
+      const casual = Number(document.getElementById("slider-casual").value);
+
+      document.getElementById("val-retek").textContent = retek.toLocaleString("tr-TR");
+      document.getElementById("val-szerecsen").textContent = szerecsen.toLocaleString("tr-TR");
+      document.getElementById("val-nycafe").textContent = nycafe.toLocaleString("tr-TR");
+      document.getElementById("val-casual").textContent = casual.toLocaleString("tr-TR");
+
+      const transportTotal = 5750 * p;
+      const basilicaTotal = 2600 * p;
+      const diningTotal = (retek + szerecsen + nycafe + casual) * p;
+
+      const optBoltDeak = document.getElementById("opt-bolt-deak").checked ? 2250 : 0;
+      const optTaxiAirport = document.getElementById("opt-taxi-airport").checked ? 14500 : 0;
+      const optCitadella = document.getElementById("opt-citadella").checked ? 850 * p : 0;
+      const optBastion = document.getElementById("opt-bastion").checked ? 1700 * p : 0;
+      const optCount = [optBoltDeak, optTaxiAirport, optCitadella, optBastion].filter(v => v > 0).length;
+      const optsBadge = document.getElementById("budget-opts-badge");
+      if (optsBadge) {
+        if (optCount > 0) {
+          optsBadge.textContent = `${optCount} seçili`;
+          optsBadge.classList.remove("hidden");
+        } else {
+          optsBadge.classList.add("hidden");
+        }
+      }
+
+      const onsiteHuf = transportTotal + basilicaTotal + diningTotal + optBoltDeak + optTaxiAirport + optCitadella + optBastion;
+      const onsiteEur = Math.round(onsiteHuf * HUF_TO_EUR);
+      const paidEur = p === 2 ? 92 : 46;
+
+      document.getElementById("lbl-szechenyi").textContent = `€${paidEur}`;
+      document.getElementById("lbl-transport").textContent = formatHuf(transportTotal);
+      document.getElementById("lbl-basilica").textContent = formatHuf(basilicaTotal);
+
+      document.getElementById("budget-summary-title").textContent = `Yerinde Harcama Tahmini (${p} Kişi)`;
+      document.getElementById("total-onsite-huf").textContent = formatHuf(onsiteHuf);
+      document.getElementById("total-onsite-eur").textContent = `≈ €${onsiteEur.toLocaleString("tr-TR")}`;
+      document.getElementById("summary-paid-eur").textContent = `€${paidEur}`;
+      document.getElementById("total-grand-eur").textContent = `≈ €${(onsiteEur + paidEur).toLocaleString("tr-TR")}`;
+    }
+
+    function convertCurrency(src) {
+      const hufEl = document.getElementById("conv-huf");
+      const eurEl = document.getElementById("conv-eur");
+      if (src === "HUF") {
+        const v = parseFloat(hufEl.value) || 0;
+        eurEl.value = (v * HUF_TO_EUR).toFixed(1);
+      } else {
+        const v = parseFloat(eurEl.value) || 0;
+        hufEl.value = Math.round(v / HUF_TO_EUR);
+      }
+    }
+
+    /* =========================================================================
+       12. BAŞLATMA
+       ========================================================================= */
+
+    /* =========================================================================
+       ŞİMDİ / SIRADAKİ DURAK KARTI (Europe/Budapest saatine göre)
+       ========================================================================= */
+    const TRIP_DAYS = [
+      { date: "2026-11-28", key: "day1", label: "Cumartesi" },
+      { date: "2026-11-29", key: "day2", label: "Pazar" }
+    ];
+
+    function getBudapestNow() {
+      try {
+        const fmt = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Europe/Budapest", year: "numeric", month: "2-digit", day: "2-digit",
+          hour: "2-digit", minute: "2-digit", hour12: false
+        });
+        const p = {};
+        fmt.formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+        let h = parseInt(p.hour, 10); if (h === 24) h = 0;
+        return { date: `${p.year}-${p.month}-${p.day}`, minutes: h * 60 + parseInt(p.minute, 10) };
+      } catch (e) {
+        const d = new Date();
+        const pad = n => String(n).padStart(2, "0");
+        return { date: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, minutes: d.getHours() * 60 + d.getMinutes() };
+      }
+    }
+
+    function parseStopRange(timeStr) {
+      const m = /(\d{1,2}):(\d{2})(?:\s*[–-]\s*(\d{1,2}):(\d{2}))?/.exec(timeStr || "");
+      if (!m) return null;
+      return { start: +m[1] * 60 + +m[2], end: m[3] ? +m[3] * 60 + +m[4] : null };
+    }
+
+    function dateToUTC(str) {
+      const [y, mo, d] = str.split("-").map(Number);
+      return Date.UTC(y, mo - 1, d);
+    }
+
+    function fmtMin(min) {
+      return `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
+    }
+
+    function jumpToStop(dayKey, stopId) {
+      switchTab("rota");
+      currentDay = dayKey;
+      currentCategory = "all";
+      activeStopId = null;
+      renderDayAndTimeline();
+      renderRouteOnMap(true);
+      setTimeout(() => selectStop(stopId, false), 150);
+    }
+
+    function nowCardStopRow(label, stop, dayKey, extra) {
+      return `
+        <div class="flex items-start justify-between gap-3 p-2.5 rounded-xl bg-white/10 border border-white/15">
+          <div class="min-w-0">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-gold-300">${label} · ${stop.time}${extra ? ` · ${extra}` : ""}</div>
+            <div class="font-bold text-sm text-white leading-snug mt-0.5">${stop.title}</div>
+          </div>
+          <div class="flex flex-col gap-1.5 shrink-0">
+            <button type="button" onclick="jumpToStop('${dayKey}', '${stop.id}')" class="min-h-[36px] px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-midnight-950 text-[11px] font-extrabold cursor-pointer">Göster</button>
+            <a href="${buildMapsUrl(stop.coords, stop.travelMode || "walking")}" target="_blank" rel="noopener noreferrer" class="min-h-[36px] inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold">Yol tarifi</a>
+          </div>
+        </div>`;
+    }
+
+    function renderNowCard() {
+      const el = document.getElementById("now-card");
+      if (!el) return;
+      const now = getBudapestNow();
+      const first = TRIP_DAYS[0].date;
+      let html = "";
+
+      if (now.date < first) {
+        const days = Math.round((dateToUTC(first) - dateToUTC(now.date)) / 86400000);
+        const tip = days === 1
+          ? "Bugün 09:55'te gidiş check-in'i açılıyor; akşama kadar Revolut'ta HUF'a çevirin."
+          : "Hazırlık listesini tamamlayın — hamam için havlu ve terlik şart (Széchenyi'de kiralama yok).";
+        html = `
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-gold-300">Geri sayım</div>
+              <div class="font-serif text-xl sm:text-2xl font-bold text-white">Geziye ${days} gün kaldı 🎄</div>
+              <div class="text-xs text-slate-300 mt-1">${tip}</div>
+            </div>
+            <button type="button" onclick="jumpToStop('day1', 'd1-1')" class="min-h-[40px] shrink-0 px-3 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-midnight-950 text-xs font-extrabold cursor-pointer">İlk durak</button>
+          </div>`;
+      } else {
+        const tripDay = TRIP_DAYS.find(d => d.date === now.date);
+        if (tripDay) {
+          const stops = ITINERARY_DATA[tripDay.key].stops;
+          const ranges = stops.map((s, i) => {
+            const r = parseStopRange(s.time) || { start: 0, end: null };
+            const nextStart = stops[i + 1] ? (parseStopRange(stops[i + 1].time) || {}).start : null;
+            return { stop: s, start: r.start, end: r.end != null ? r.end : (nextStart != null ? nextStart : r.start + 30) };
+          });
+          const current = ranges.find(r => now.minutes >= r.start && now.minutes < r.end);
+          const next = ranges.find(r => r.start > now.minutes);
+          let rows = "";
+          if (current) rows += nowCardStopRow("Şu an", current.stop, tripDay.key, "");
+          if (next) rows += nowCardStopRow("Sıradaki", next.stop, tripDay.key, `${next.start - now.minutes} dk sonra`);
+          if (!next) {
+            rows += tripDay.key === "day1"
+              ? `<div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white/10 border border-white/15">
+                   <div class="text-xs text-cream-100">Bugünün programı bitti. Yarın 07:15 kahvaltı + check-in, 08:00 hamam.</div>
+                   <button type="button" onclick="jumpToStop('day2', 'd2-1')" class="min-h-[36px] shrink-0 px-3 py-1.5 rounded-lg bg-gold-500 text-midnight-950 text-[11px] font-extrabold cursor-pointer">Yarın</button>
+                 </div>`
+              : `<div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-white/10 border border-white/15">
+                   <div class="text-xs text-cream-100">Program bitti. Uyku vakti — 02:00'de kalkış, 03:10 kuralını unutmayın.</div>
+                   <button type="button" onclick="switchTab('donus')" class="min-h-[36px] shrink-0 px-3 py-1.5 rounded-lg bg-gold-500 text-midnight-950 text-[11px] font-extrabold cursor-pointer">Dönüş planı</button>
+                 </div>`;
+          }
+          html = `
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-gold-400 mb-2">${tripDay.label} · Budapeşte saati ${fmtMin(now.minutes)}</div>
+            <div class="space-y-2">${rows}</div>`;
+        } else if (now.date === "2026-11-30" && now.minutes < 6 * 60) {
+          html = `
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-gold-300">Dönüş gecesi · ${fmtMin(now.minutes)}</div>
+                <div class="font-serif text-xl font-bold text-white">03:10'a kadar 100E yoksa → taksi</div>
+              </div>
+              <button type="button" onclick="switchTab('donus')" class="min-h-[40px] shrink-0 px-3 py-2 rounded-xl bg-gold-500 text-midnight-950 text-xs font-extrabold cursor-pointer">Dönüş planı</button>
+            </div>`;
+        } else {
+          html = `<div class="font-serif text-lg font-bold text-white">Gezi tamamlandı — iyi yolculuklar! ✈️</div>`;
+        }
+      }
+      el.innerHTML = html;
+    }
+
+
+    /* =========================================================================
+       BUDAPEŞTE CANLI HAVA DURUMU (OPEN-METEO · API ANAHTARSIZ + ÖNBELLEK)
+       ========================================================================= */
+    const WEATHER_CACHE_KEY = "budapeste_v54_weather_cache";
+    const WEATHER_URL = "https://api.open-meteo.com/v1/forecast?latitude=47.4979&longitude=19.0402&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FBudapest&forecast_days=7";
+
+    function decodeWmoCode(code) {
+      const c = Number(code);
+      if (c === 0) return { icon: "☀️", label: "Açık" };
+      if (c === 1) return { icon: "🌤️", label: "Az Bulutlu" };
+      if (c === 2) return { icon: "⛅", label: "Parçalı Bulutlu" };
+      if (c === 3) return { icon: "☁️", label: "Kapalı" };
+      if (c === 45 || c === 48) return { icon: "🌫️", label: "Sisli" };
+      if (c >= 51 && c <= 55) return { icon: "🌦️", label: "Çisenti" };
+      if (c === 56 || c === 57) return { icon: "🌧️", label: "Dondurucu Çisenti" };
+      if (c >= 61 && c <= 65) return { icon: "🌧️", label: "Yağmurlu" };
+      if (c === 66 || c === 67) return { icon: "🌧️", label: "Dondurucu Yağmur" };
+      if (c >= 71 && c <= 77) return { icon: "❄️", label: "Kar Yağışlı" };
+      if (c >= 80 && c <= 82) return { icon: "🌦️", label: "Sağanak" };
+      if (c === 85 || c === 86) return { icon: "🌨️", label: "Kar Sağanağı" };
+      if (c >= 95) return { icon: "⛈️", label: "Fırtınalı" };
+      return { icon: "🌡️", label: "Değişken" };
+    }
+
+    function formatTrDayLabel(isoDate) {
+      if (isoDate === "2026-11-28") return { label: "Cmt 28 Kas", targetType: "day", target: "day1" };
+      if (isoDate === "2026-11-29") return { label: "Paz 29 Kas", targetType: "day", target: "day2" };
+      if (isoDate === "2026-11-30") return { label: "Pzt 30 Kas", targetType: "tab", target: "donus" };
+      try {
+        const [y, m, d] = isoDate.split("-").map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d));
+        const txt = new Intl.DateTimeFormat("tr-TR", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(dt);
+        return { label: txt, targetType: null, target: null };
+      } catch (e) {
+        return { label: isoDate, targetType: null, target: null };
+      }
+    }
+
+    function onWeatherDayClick(targetType, target) {
+      if (targetType === "day") {
+        switchTab("rota");
+        currentDay = target;
+        currentCategory = "all";
+        activeStopId = null;
+        renderDayAndTimeline();
+        renderRouteOnMap(true);
+      } else if (targetType === "tab") {
+        switchTab(target);
+      }
+    }
+
+    function focusWeatherCard() {
+      switchTab("rota");
+      toggleSection("weather", true);
+      const el = document.getElementById("weather-card");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function renderWeatherData(data, fetchedAtMs, fromCache = false) {
+      const iconEl = document.getElementById("weather-current-icon");
+      const tempEl = document.getElementById("weather-current-temp");
+      const subEl = document.getElementById("weather-current-sub");
+      const updEl = document.getElementById("weather-updated-at");
+      const gridEl = document.getElementById("weather-days-grid");
+      const tipEl = document.getElementById("weather-tip");
+      const hdrIcon = document.getElementById("header-weather-icon");
+      const hdrText = document.getElementById("header-weather-text");
+      if (!gridEl || !data || !data.current || !data.daily) return;
+
+      const cur = data.current;
+      const curWmo = decodeWmoCode(cur.weather_code);
+      const curTemp = Math.round(cur.temperature_2m);
+      const curFeel = Math.round(cur.apparent_temperature);
+      const curWind = Math.round(cur.wind_speed_10m);
+
+      iconEl.textContent = curWmo.icon;
+      tempEl.textContent = `${curTemp}°C · ${curWmo.label}`;
+      subEl.textContent = `Şu an Budapeşte · Hissedilen ${curFeel}°C · Rüzgar ${curWind} km/s`;
+      if (hdrIcon) hdrIcon.textContent = curWmo.icon;
+      if (hdrText) hdrText.textContent = `BUD ${curTemp}°C`;
+
+      if (fetchedAtMs) {
+        const dt = new Date(fetchedAtMs);
+        const hh = String(dt.getHours()).padStart(2, "0");
+        const mm = String(dt.getMinutes()).padStart(2, "0");
+        updEl.textContent = `${fromCache ? "Önbellek" : "Güncel"} · ${hh}:${mm}`;
+      }
+
+      // Gezi günlerini (28, 29, 30 Kas 2026) öncelikli seç; aralık dışındaysa ilk 3 günü göster
+      const times = data.daily.time || [];
+      const targetDates = ["2026-11-28", "2026-11-29", "2026-11-30"];
+      let idxs = targetDates.map(d => times.indexOf(d)).filter(i => i >= 0);
+      if (idxs.length === 0) {
+        idxs = times.slice(0, 3).map((_, i) => i);
+      }
+
+      let maxRainProb = 0;
+      let minTempAll = 99;
+
+      gridEl.innerHTML = idxs.map(i => {
+        const iso = times[i];
+        const info = formatTrDayLabel(iso);
+        const wmo = decodeWmoCode(data.daily.weather_code[i]);
+        const tmax = Math.round(data.daily.temperature_2m_max[i]);
+        const tmin = Math.round(data.daily.temperature_2m_min[i]);
+        const rain = Math.round(data.daily.precipitation_probability_max[i] || 0);
+        if (rain > maxRainProb) maxRainProb = rain;
+        if (tmin < minTempAll) minTempAll = tmin;
+
+        const rainCls = rain >= 40 ? "text-sky-800 bg-sky-100 border-sky-200" : "text-slate-600 bg-cream-100 border-cream-300";
+        const clickAttr = info.targetType ? `onclick="onWeatherDayClick('${info.targetType}', '${info.target}')"` : "";
+        const hoverCls = info.targetType ? "hover:border-gold-500 cursor-pointer" : "";
+
+        return `
+          <div ${clickAttr} class="p-2.5 rounded-xl bg-cream-50 border border-cream-300 ${hoverCls} transition text-center flex flex-col items-center justify-between gap-1">
+            <div class="text-[11px] font-extrabold text-midnight-900 leading-tight">${info.label}</div>
+            <div class="text-xl leading-none my-0.5" title="${wmo.label}">${wmo.icon}</div>
+            <div class="text-[10px] text-slate-600 font-semibold leading-tight">${wmo.label}</div>
+            <div class="text-xs font-extrabold text-midnight-950">
+              <span>${tmax}°</span> <span class="text-slate-400 font-semibold">/ ${tmin}°</span>
+            </div>
+            <span class="px-1.5 py-0.5 rounded-md border text-[10px] font-bold ${rainCls}">💧 %${rain}</span>
+          </div>
+        `;
+      }).join("");
+
+      const rainBadgeEl = document.getElementById("weather-rain-badge");
+      if (rainBadgeEl) {
+        if (maxRainProb >= 40) {
+          rainBadgeEl.textContent = `💧 %${maxRainProb}`;
+          rainBadgeEl.classList.remove("hidden");
+        } else {
+          rainBadgeEl.classList.add("hidden");
+        }
+      }
+
+      if (maxRainProb >= 40) {
+        tipEl.className = "text-xs rounded-xl px-3 py-2 font-medium leading-relaxed bg-sky-50 border border-sky-200 text-sky-950";
+        tipEl.textContent = "🌧️ Yağış ihtimali var: Cumartesi Tabya'nın kemerli galerileri kuru manzara verir; Pazar Citadella yerine Batthyány tér (19/41 tramvay) B planını akılda tutun.";
+      } else if (minTempAll <= 2) {
+        tipEl.className = "text-xs rounded-xl px-3 py-2 font-medium leading-relaxed bg-amber-50 border border-amber-200 text-amber-950";
+        tipEl.textContent = "🧣 Sabah ve akşam ayazı var: termal içlik, eldiven, bere ve hamam açık havuzu için bereyi mutlaka yanınıza alın.";
+      } else {
+        tipEl.className = "hidden";
+      }
+    }
+
+    async function fetchBudapestWeather(forceRefresh = false) {
+      const refreshBtn = document.getElementById("weather-refresh-btn");
+      let cached = null;
+      const rawCache = safeStorageGet(WEATHER_CACHE_KEY);
+      if (rawCache) {
+        try { cached = JSON.parse(rawCache); } catch (e) {}
+      }
+
+      if (cached && cached.data) {
+        renderWeatherData(cached.data, cached.ts, true);
+        // 20 dk'dan yeniyse ve zorla yenileme değilse tekrar ağ isteği atma
+        if (!forceRefresh && cached.ts && (Date.now() - cached.ts) < 20 * 60 * 1000) {
+          return;
+        }
+      }
+
+      if (refreshBtn) {
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = "…";
+      }
+
+      try {
+        const res = await fetch(WEATHER_URL);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const nowTs = Date.now();
+        safeStorageSet(WEATHER_CACHE_KEY, JSON.stringify({ ts: nowTs, data }));
+        renderWeatherData(data, nowTs, false);
+      } catch (err) {
+        console.warn("Hava durumu alınamadı:", err);
+        if (!cached || !cached.data) {
+          const tempEl = document.getElementById("weather-current-temp");
+          const subEl = document.getElementById("weather-current-sub");
+          const gridEl = document.getElementById("weather-days-grid");
+          if (tempEl) tempEl.textContent = "Çevrimdışı";
+          if (subEl) subEl.textContent = "Bağlantı gelince Yenile butonuna dokunun (Budapeşte Kasım sonu tipik 1°–6°C).";
+          if (gridEl) {
+            gridEl.innerHTML = `<div class="col-span-3 p-2.5 rounded-xl bg-cream-50 border border-cream-300 text-center text-xs text-slate-600">Çevrimdışı modda hava tahmini güncellenemedi.</div>`;
+          }
+        }
+      } finally {
+        if (refreshBtn) {
+          refreshBtn.disabled = false;
+          refreshBtn.textContent = "↻ Yenile";
+        }
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Gezi günündeyseniz o günün rotası otomatik açılır
+      try {
+        const n = getBudapestNow();
+        const td = TRIP_DAYS.find(d => d.date === n.date);
+        if (td) currentDay = td.key;
+      } catch (e) {}
+
+      document.querySelectorAll(".main-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll(".day-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentDay = btn.dataset.day;
+          currentCategory = "all";
+          activeStopId = null;
+          renderDayAndTimeline();
+          renderRouteOnMap(true);
+        });
+      });
+
+      document.querySelectorAll(".cat-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          currentCategory = chip.dataset.cat;
+          activeStopId = null;
+          renderDayAndTimeline();
+          renderRouteOnMap(true);
+        });
+      });
+
+      document.getElementById("fit-map-btn").addEventListener("click", () => {
+        activeStopId = null;
+        renderDayAndTimeline();
+        renderRouteOnMap(true);
+      });
+
+      loadChecklistState();
+      renderChecklist();
+      setBudgetPeople(2);
+      selectReturnLeg1("A");
+      selectReturnLeg2("100E");
+      switchTab("rota");
+      renderDayAndTimeline();
+      updateTileToggleUI();
+      initMap();
+      renderNowCard();
+      setInterval(renderNowCard, 60000);
+      fetchBudapestWeather(false);
+    });
+  </script>
+</body>
+</html>
